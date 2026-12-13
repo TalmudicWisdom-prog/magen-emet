@@ -1,0 +1,1263 @@
+{
+  "format": 1,
+  "packages": [
+    {
+      "id": "magen.starter",
+      "version": 1,
+      "sources": [
+        {
+          "id": "src.project",
+          "title": "Magen Emet editorial workspace",
+          "attribution": "Project-authored demonstrations and directory metadata",
+          "license": "CC0 proposed for eligible original research",
+          "status": "Pending",
+          "verification": "Pending verification"
+        },
+        {
+          "id": "src.mythicism",
+          "title": "Mythicism research website",
+          "attribution": "Resource owner to verify",
+          "license": "Edition-specific terms pending review",
+          "status": "Pending",
+          "verification": "Pending verification",
+          "url": "https://mythicism.web.app/"
+        },
+        {
+          "id": "src.mythicism-pdf",
+          "title": "Mythicism Complete searchable PDF",
+          "attribution": "Edition and rights holder to verify",
+          "license": "Edition-specific terms pending review",
+          "status": "Pending",
+          "verification": "Pending verification"
+        },
+        {
+          "id": "src.sefaria",
+          "title": "Sefaria",
+          "attribution": "Rights vary by individual text and translation",
+          "license": "Edition-specific terms pending review",
+          "status": "Pending",
+          "verification": "Pending verification",
+          "url": "https://www.sefaria.org/"
+        },
+        {
+          "id": "src.klein",
+          "title": "Klein’s Comprehensive Etymological Dictionary of the Hebrew Language",
+          "attribution": "Ernest Klein • edition to verify",
+          "license": "Edition-specific terms pending review",
+          "status": "Pending",
+          "verification": "Pending verification"
+        },
+        {
+          "id": "src.leb",
+          "title": "Lexham English Bible",
+          "attribution": "Lexham English Bible • edition terms to verify",
+          "license": "Edition-specific terms pending review",
+          "status": "Pending",
+          "verification": "Pending verification"
+        },
+        {
+          "id": "src.berean",
+          "title": "Berean Bible datasets",
+          "attribution": "Berean Bible • dataset and edition to verify",
+          "license": "Edition-specific terms pending review",
+          "status": "Pending",
+          "verification": "Pending verification"
+        },
+        {
+          "id": "src.sblgnt",
+          "title": "Society of Biblical Literature Greek New Testament",
+          "attribution": "SBL Greek New Testament • edition terms to verify",
+          "license": "Edition-specific terms pending review",
+          "status": "Pending",
+          "verification": "Pending verification"
+        },
+        {
+          "id": "src.masoretic",
+          "title": "Hebrew Masoretic Text",
+          "attribution": "Manuscript, transcription and digital edition to verify",
+          "license": "Edition-specific terms pending review",
+          "status": "Pending",
+          "verification": "Pending verification"
+        },
+        {
+          "id": "src.jps",
+          "title": "Jewish Publication Society 1917 Tanakh",
+          "attribution": "Jewish Publication Society • digital transcription to verify",
+          "license": "Edition-specific terms pending review",
+          "status": "Pending",
+          "verification": "Pending verification"
+        },
+        {
+          "id": "src.lxx",
+          "title": "Septuagint",
+          "attribution": "Manuscript, edition and transcription to verify",
+          "license": "Edition-specific terms pending review",
+          "status": "Pending",
+          "verification": "Pending verification"
+        },
+        {
+          "id": "src.jewish",
+          "title": "Traditional Jewish texts and commentary",
+          "attribution": "Author, edition and translation to verify",
+          "license": "Edition-specific terms pending review",
+          "status": "Pending",
+          "verification": "Pending verification"
+        },
+        {
+          "id": "src.academic",
+          "title": "Historical and linguistic publications",
+          "attribution": "Register each publication and its rights holder before import",
+          "license": "Edition-specific terms pending review",
+          "status": "Pending",
+          "verification": "Pending verification"
+        }
+      ],
+      "entities": [
+        {
+          "id": "edition.leb",
+          "kind": "translation",
+          "title": "Lexham English Bible",
+          "source": "src.leb",
+          "fields": {
+            "Abbreviation": "LEB",
+            "Language": "English",
+            "Direction": "ltr"
+          },
+          "links": []
+        },
+        {
+          "id": "edition.berean",
+          "kind": "translation",
+          "title": "Berean Literal Bible",
+          "source": "src.berean",
+          "fields": {
+            "Abbreviation": "BLB",
+            "Language": "English",
+            "Direction": "ltr"
+          },
+          "links": []
+        },
+        {
+          "id": "edition.sblgnt",
+          "kind": "translation",
+          "title": "SBL Greek New Testament",
+          "source": "src.sblgnt",
+          "fields": {
+            "Abbreviation": "SBLGNT",
+            "Language": "Koine Greek",
+            "Direction": "ltr"
+          },
+          "links": []
+        },
+        {
+          "id": "edition.masoretic",
+          "kind": "translation",
+          "title": "Hebrew Masoretic Text",
+          "source": "src.masoretic",
+          "fields": {
+            "Abbreviation": "MT",
+            "Language": "Hebrew",
+            "Direction": "rtl"
+          },
+          "links": []
+        },
+        {
+          "id": "edition.jps",
+          "kind": "translation",
+          "title": "JPS 1917 Tanakh",
+          "source": "src.jps",
+          "fields": {
+            "Abbreviation": "JPS 1917",
+            "Language": "English",
+            "Direction": "ltr"
+          },
+          "links": []
+        },
+        {
+          "id": "edition.lxx",
+          "kind": "translation",
+          "title": "Septuagint",
+          "source": "src.lxx",
+          "fields": {
+            "Abbreviation": "LXX",
+            "Language": "Greek",
+            "Direction": "ltr"
+          },
+          "links": []
+        },
+        {
+          "id": "passage.isa714",
+          "kind": "passage",
+          "title": "Isaiah 7:14",
+          "source": "src.project",
+          "fields": {
+            "Book": "Isaiah",
+            "Chapter": "7",
+            "Verse": "14"
+          },
+          "links": []
+        },
+        {
+          "id": "passage.matt123",
+          "kind": "passage",
+          "title": "Matthew 1:23",
+          "source": "src.project",
+          "fields": {
+            "Book": "Matthew",
+            "Chapter": "1",
+            "Verse": "23"
+          },
+          "links": []
+        },
+        {
+          "id": "passage.matt11",
+          "kind": "passage",
+          "title": "Matthew 1:1–17",
+          "source": "src.project",
+          "fields": {
+            "Book": "Matthew",
+            "Chapter": "1",
+            "Verse": "1",
+            "End verse": "17"
+          },
+          "links": []
+        },
+        {
+          "id": "passage.luke323",
+          "kind": "passage",
+          "title": "Luke 3:23–38",
+          "source": "src.project",
+          "fields": {
+            "Book": "Luke",
+            "Chapter": "3",
+            "Verse": "23",
+            "End verse": "38"
+          },
+          "links": []
+        },
+        {
+          "id": "passage.ps119160",
+          "kind": "passage",
+          "title": "Psalms 119:160",
+          "source": "src.project",
+          "fields": {
+            "Book": "Psalms",
+            "Chapter": "119",
+            "Verse": "160"
+          },
+          "links": []
+        },
+        {
+          "id": "word.emet",
+          "kind": "word",
+          "title": "אֱמֶת",
+          "source": "src.project",
+          "fields": {
+            "Original word": "אֱמֶת",
+            "Transliteration": "ʾemet",
+            "Language": "Biblical Hebrew",
+            "Definitions": "Truth (illustrative English gloss)."
+          },
+          "links": []
+        },
+        {
+          "id": "word.almah",
+          "kind": "word",
+          "title": "עַלְמָה",
+          "source": "src.project",
+          "fields": {
+            "Original word": "עַלְמָה",
+            "Transliteration": "ʿalmāh",
+            "Language": "Biblical Hebrew"
+          },
+          "links": []
+        },
+        {
+          "id": "word.parthenos",
+          "kind": "word",
+          "title": "παρθένος",
+          "source": "src.project",
+          "fields": {
+            "Original word": "παρθένος",
+            "Transliteration": "parthenos",
+            "Language": "Koine Greek"
+          },
+          "links": []
+        },
+        {
+          "id": "claim.isaiah",
+          "kind": "claim",
+          "title": "Is Isaiah 7:14 a messianic prediction?",
+          "source": "src.project",
+          "fields": {
+            "Claim": "A reader proposes that the verse predicts a later event."
+          },
+          "links": []
+        },
+        {
+          "id": "claim.genealogies",
+          "kind": "claim",
+          "title": "How do the genealogies compare?",
+          "source": "src.project",
+          "fields": {
+            "Claim": "The two lists should be evaluated side by side."
+          },
+          "links": []
+        },
+        {
+          "id": "person.clement-of-rome",
+          "kind": "individual",
+          "title": "Clement of Rome",
+          "source": "src.project",
+          "fields": {
+            "Sort year": "1",
+            "Directory period": "First century CE · approximate working placement"
+          },
+          "links": []
+        },
+        {
+          "id": "person.ignatius-of-antioch",
+          "kind": "individual",
+          "title": "Ignatius of Antioch",
+          "source": "src.project",
+          "fields": {
+            "Sort year": "101",
+            "Directory period": "Second century CE · approximate working placement"
+          },
+          "links": []
+        },
+        {
+          "id": "person.papias-of-hierapolis",
+          "kind": "individual",
+          "title": "Papias of Hierapolis",
+          "source": "src.project",
+          "fields": {
+            "Sort year": "101",
+            "Directory period": "Second century CE · approximate working placement"
+          },
+          "links": []
+        },
+        {
+          "id": "person.polycarp-of-smyrna",
+          "kind": "individual",
+          "title": "Polycarp of Smyrna",
+          "source": "src.project",
+          "fields": {
+            "Sort year": "101",
+            "Directory period": "Second century CE · approximate working placement"
+          },
+          "links": []
+        },
+        {
+          "id": "person.justin-martyr",
+          "kind": "individual",
+          "title": "Justin Martyr",
+          "source": "src.project",
+          "fields": {
+            "Sort year": "101",
+            "Directory period": "Second century CE · approximate working placement"
+          },
+          "links": []
+        },
+        {
+          "id": "person.irenaeus-of-lyons",
+          "kind": "individual",
+          "title": "Irenaeus of Lyons",
+          "source": "src.project",
+          "fields": {
+            "Sort year": "101",
+            "Directory period": "Second century CE · approximate working placement"
+          },
+          "links": []
+        },
+        {
+          "id": "person.clement-of-alexandria",
+          "kind": "individual",
+          "title": "Clement of Alexandria",
+          "source": "src.project",
+          "fields": {
+            "Sort year": "101",
+            "Directory period": "Second century CE · approximate working placement"
+          },
+          "links": []
+        },
+        {
+          "id": "person.tertullian",
+          "kind": "individual",
+          "title": "Tertullian",
+          "source": "src.project",
+          "fields": {
+            "Sort year": "201",
+            "Directory period": "Third century CE · approximate working placement"
+          },
+          "links": []
+        },
+        {
+          "id": "person.hippolytus-of-rome",
+          "kind": "individual",
+          "title": "Hippolytus of Rome",
+          "source": "src.project",
+          "fields": {
+            "Sort year": "201",
+            "Directory period": "Third century CE · approximate working placement"
+          },
+          "links": []
+        },
+        {
+          "id": "person.origen-of-alexandria",
+          "kind": "individual",
+          "title": "Origen of Alexandria",
+          "source": "src.project",
+          "fields": {
+            "Sort year": "201",
+            "Directory period": "Third century CE · approximate working placement"
+          },
+          "links": []
+        },
+        {
+          "id": "person.eusebius-of-caesarea",
+          "kind": "individual",
+          "title": "Eusebius of Caesarea",
+          "source": "src.project",
+          "fields": {
+            "Sort year": "301",
+            "Directory period": "Fourth century CE · approximate working placement"
+          },
+          "links": []
+        },
+        {
+          "id": "person.lactantius",
+          "kind": "individual",
+          "title": "Lactantius",
+          "source": "src.project",
+          "fields": {
+            "Sort year": "301",
+            "Directory period": "Fourth century CE · approximate working placement"
+          },
+          "links": []
+        },
+        {
+          "id": "person.epiphanius-of-salamis",
+          "kind": "individual",
+          "title": "Epiphanius of Salamis",
+          "source": "src.project",
+          "fields": {
+            "Sort year": "301",
+            "Directory period": "Fourth century CE · approximate working placement"
+          },
+          "links": []
+        },
+        {
+          "id": "person.flavius-josephus",
+          "kind": "individual",
+          "title": "Flavius Josephus",
+          "source": "src.project",
+          "fields": {},
+          "links": []
+        },
+        {
+          "id": "person.tacitus",
+          "kind": "individual",
+          "title": "Tacitus",
+          "source": "src.project",
+          "fields": {},
+          "links": []
+        },
+        {
+          "id": "person.suetonius",
+          "kind": "individual",
+          "title": "Suetonius",
+          "source": "src.project",
+          "fields": {},
+          "links": []
+        },
+        {
+          "id": "person.pliny-the-younger",
+          "kind": "individual",
+          "title": "Pliny the Younger",
+          "source": "src.project",
+          "fields": {},
+          "links": []
+        },
+        {
+          "id": "person.philo-of-alexandria",
+          "kind": "individual",
+          "title": "Philo of Alexandria",
+          "source": "src.project",
+          "fields": {},
+          "links": []
+        },
+        {
+          "id": "person.thallus",
+          "kind": "individual",
+          "title": "Thallus",
+          "source": "src.project",
+          "fields": {},
+          "links": []
+        },
+        {
+          "id": "person.phlegon-of-tralles",
+          "kind": "individual",
+          "title": "Phlegon of Tralles",
+          "source": "src.project",
+          "fields": {},
+          "links": []
+        },
+        {
+          "id": "person.mara-bar-serapion",
+          "kind": "individual",
+          "title": "Mara bar Serapion",
+          "source": "src.project",
+          "fields": {},
+          "links": []
+        },
+        {
+          "id": "person.lucian-of-samosata",
+          "kind": "individual",
+          "title": "Lucian of Samosata",
+          "source": "src.project",
+          "fields": {},
+          "links": []
+        },
+        {
+          "id": "person.celsus",
+          "kind": "individual",
+          "title": "Celsus",
+          "source": "src.project",
+          "fields": {},
+          "links": []
+        },
+        {
+          "id": "person.justus-of-tiberias",
+          "kind": "individual",
+          "title": "Justus of Tiberias",
+          "source": "src.project",
+          "fields": {},
+          "links": []
+        },
+        {
+          "id": "writing.antiquities",
+          "kind": "writing",
+          "title": "Jewish Antiquities",
+          "source": "src.project",
+          "fields": {},
+          "links": [
+            {
+              "target": "person.flavius-josephus",
+              "role": "Attributed author"
+            }
+          ]
+        },
+        {
+          "id": "citation.antiquities",
+          "kind": "citation",
+          "title": "Josephus, Jewish Antiquities 18.63–64",
+          "source": "src.project",
+          "fields": {
+            "Locator": "Book 18, sections 63–64"
+          },
+          "links": [
+            {
+              "target": "writing.antiquities",
+              "role": "Work cited"
+            }
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "study.isaiah",
+          "category": "m03.c2",
+          "title": "Reading Isaiah 7:14 in context",
+          "summary": "A demonstration of how to trace a fulfillment claim from its Tanakh context to its use in Matthew.",
+          "kind": "Demonstration",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {
+            "Original claim": "Does Matthew’s use of Isaiah 7:14 establish a messianic requirement?",
+            "Quick response": "Read Isaiah 7 in its narrative setting, then compare Matthew 1:23. Record the claim made in each passage before assessing fulfillment.",
+            "Academic response": "Separate the Hebrew wording, the Greek rendering, and the later citation. A full assessment also needs dated witnesses and identified Jewish and Christian commentators.",
+            "Christian interpretation": "Matthew 1:22–23 presents a fulfillment reading. Individual Christian commentators may understand that reading differently.",
+            "Critical analysis": "Ask whether the proposed reading depends on translation, literary reuse, or a prediction in the original setting.",
+            "Counterarguments": "A Christian reader might propose a typological reading in addition to an immediate historical referent.",
+            "Critical response": "Identify the criteria for typology separately from the criteria for a predictive claim.",
+            "Fulfillment assessment": "Open for research."
+          },
+          "refs": [
+            {
+              "entity": "passage.isa714",
+              "role": "Primary-source evidence"
+            },
+            {
+              "entity": "passage.matt123",
+              "role": "Primary-source evidence"
+            },
+            {
+              "entity": "word.almah",
+              "role": "Primary-source evidence"
+            },
+            {
+              "entity": "word.parthenos",
+              "role": "Primary-source evidence"
+            },
+            {
+              "entity": "claim.isaiah",
+              "role": "Religious interpretation"
+            }
+          ],
+          "tags": [
+            "messianic prophecy",
+            "fulfillment",
+            "Isaiah 7:14",
+            "virgin birth"
+          ],
+          "related": [
+            "study.emet"
+          ]
+        },
+        {
+          "id": "study.genealogy",
+          "category": "m01.c2",
+          "title": "Comparing the Gospel genealogies",
+          "summary": "A side-by-side research exercise using the genealogies in Matthew 1 and Luke 3.",
+          "kind": "Demonstration",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {
+            "Original claim": "How do the genealogies in Matthew and Luke compare?",
+            "Quick response": "Locate both lists and compare their direction, names, and narrative introductions.",
+            "Academic response": "Build a table of the names as transmitted in each account. Document the edition used and distinguish observed differences from proposed explanations.",
+            "Scholarly disagreements": "Explanations of the relationship between the lists require attribution to specific interpreters."
+          },
+          "refs": [
+            {
+              "entity": "passage.matt11",
+              "role": "Primary-source evidence"
+            },
+            {
+              "entity": "passage.luke323",
+              "role": "Primary-source evidence"
+            },
+            {
+              "entity": "claim.genealogies",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "genealogies",
+            "genealogy",
+            "Matthew",
+            "Luke",
+            "family tree"
+          ],
+          "related": []
+        },
+        {
+          "id": "study.emet",
+          "category": "m04.c1",
+          "title": "A word study of אֱמֶת",
+          "summary": "An example lexical record connecting a Hebrew word to a passage and an English gloss.",
+          "kind": "Demonstration",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {
+            "Original-language text": "אֱמֶת",
+            "English translation": "Truth (word gloss).",
+            "Critical analysis": "A word gloss begins the investigation. Compare how the term functions within complete clauses before assigning a contextual meaning."
+          },
+          "refs": [
+            {
+              "entity": "word.emet",
+              "role": "Primary-source evidence"
+            },
+            {
+              "entity": "passage.ps119160",
+              "role": "Primary-source evidence"
+            }
+          ],
+          "tags": [
+            "emet",
+            "truth",
+            "Hebrew",
+            "niqqud"
+          ],
+          "related": [
+            "study.isaiah"
+          ]
+        },
+        {
+          "id": "profile.clement-of-rome",
+          "category": "m05.c1",
+          "title": "Clement of Rome",
+          "summary": "Directory profile. Biographical details and source assessments await editorial research.",
+          "kind": "Directory profile",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "person.clement-of-rome",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "Early Church Fathers"
+          ],
+          "related": []
+        },
+        {
+          "id": "profile.ignatius-of-antioch",
+          "category": "m05.c1",
+          "title": "Ignatius of Antioch",
+          "summary": "Directory profile. Biographical details and source assessments await editorial research.",
+          "kind": "Directory profile",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "person.ignatius-of-antioch",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "Early Church Fathers"
+          ],
+          "related": []
+        },
+        {
+          "id": "profile.papias-of-hierapolis",
+          "category": "m05.c1",
+          "title": "Papias of Hierapolis",
+          "summary": "Directory profile. Biographical details and source assessments await editorial research.",
+          "kind": "Directory profile",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "person.papias-of-hierapolis",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "Early Church Fathers"
+          ],
+          "related": []
+        },
+        {
+          "id": "profile.polycarp-of-smyrna",
+          "category": "m05.c1",
+          "title": "Polycarp of Smyrna",
+          "summary": "Directory profile. Biographical details and source assessments await editorial research.",
+          "kind": "Directory profile",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "person.polycarp-of-smyrna",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "Early Church Fathers"
+          ],
+          "related": []
+        },
+        {
+          "id": "profile.justin-martyr",
+          "category": "m05.c1",
+          "title": "Justin Martyr",
+          "summary": "Directory profile. Biographical details and source assessments await editorial research.",
+          "kind": "Directory profile",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "person.justin-martyr",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "Early Church Fathers"
+          ],
+          "related": []
+        },
+        {
+          "id": "profile.irenaeus-of-lyons",
+          "category": "m05.c1",
+          "title": "Irenaeus of Lyons",
+          "summary": "Directory profile. Biographical details and source assessments await editorial research.",
+          "kind": "Directory profile",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "person.irenaeus-of-lyons",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "Early Church Fathers"
+          ],
+          "related": []
+        },
+        {
+          "id": "profile.clement-of-alexandria",
+          "category": "m05.c1",
+          "title": "Clement of Alexandria",
+          "summary": "Directory profile. Biographical details and source assessments await editorial research.",
+          "kind": "Directory profile",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "person.clement-of-alexandria",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "Early Church Fathers"
+          ],
+          "related": []
+        },
+        {
+          "id": "profile.tertullian",
+          "category": "m05.c1",
+          "title": "Tertullian",
+          "summary": "Directory profile. Biographical details and source assessments await editorial research.",
+          "kind": "Directory profile",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "person.tertullian",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "Early Church Fathers"
+          ],
+          "related": []
+        },
+        {
+          "id": "profile.hippolytus-of-rome",
+          "category": "m05.c1",
+          "title": "Hippolytus of Rome",
+          "summary": "Directory profile. Biographical details and source assessments await editorial research.",
+          "kind": "Directory profile",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "person.hippolytus-of-rome",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "Early Church Fathers"
+          ],
+          "related": []
+        },
+        {
+          "id": "profile.origen-of-alexandria",
+          "category": "m05.c1",
+          "title": "Origen of Alexandria",
+          "summary": "Directory profile. Biographical details and source assessments await editorial research.",
+          "kind": "Directory profile",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "person.origen-of-alexandria",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "Early Church Fathers"
+          ],
+          "related": []
+        },
+        {
+          "id": "profile.eusebius-of-caesarea",
+          "category": "m05.c1",
+          "title": "Eusebius of Caesarea",
+          "summary": "Directory profile. Biographical details and source assessments await editorial research.",
+          "kind": "Directory profile",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "person.eusebius-of-caesarea",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "Early Church Fathers"
+          ],
+          "related": []
+        },
+        {
+          "id": "profile.lactantius",
+          "category": "m05.c1",
+          "title": "Lactantius",
+          "summary": "Directory profile. Biographical details and source assessments await editorial research.",
+          "kind": "Directory profile",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "person.lactantius",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "Early Church Fathers"
+          ],
+          "related": []
+        },
+        {
+          "id": "profile.epiphanius-of-salamis",
+          "category": "m05.c1",
+          "title": "Epiphanius of Salamis",
+          "summary": "Directory profile. Biographical details and source assessments await editorial research.",
+          "kind": "Directory profile",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "person.epiphanius-of-salamis",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "Early Church Fathers"
+          ],
+          "related": []
+        },
+        {
+          "id": "profile.flavius-josephus",
+          "category": "m06.c1",
+          "title": "Flavius Josephus",
+          "summary": "Directory profile. Biographical details and source assessments await editorial research.",
+          "kind": "Directory profile",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "person.flavius-josephus",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "Historical witnesses"
+          ],
+          "related": []
+        },
+        {
+          "id": "profile.tacitus",
+          "category": "m06.c1",
+          "title": "Tacitus",
+          "summary": "Directory profile. Biographical details and source assessments await editorial research.",
+          "kind": "Directory profile",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "person.tacitus",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "Historical witnesses"
+          ],
+          "related": []
+        },
+        {
+          "id": "profile.suetonius",
+          "category": "m06.c1",
+          "title": "Suetonius",
+          "summary": "Directory profile. Biographical details and source assessments await editorial research.",
+          "kind": "Directory profile",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "person.suetonius",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "Historical witnesses"
+          ],
+          "related": []
+        },
+        {
+          "id": "profile.pliny-the-younger",
+          "category": "m06.c1",
+          "title": "Pliny the Younger",
+          "summary": "Directory profile. Biographical details and source assessments await editorial research.",
+          "kind": "Directory profile",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "person.pliny-the-younger",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "Historical witnesses"
+          ],
+          "related": []
+        },
+        {
+          "id": "profile.philo-of-alexandria",
+          "category": "m06.c1",
+          "title": "Philo of Alexandria",
+          "summary": "Directory profile. Biographical details and source assessments await editorial research.",
+          "kind": "Directory profile",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "person.philo-of-alexandria",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "Historical witnesses"
+          ],
+          "related": []
+        },
+        {
+          "id": "profile.thallus",
+          "category": "m06.c1",
+          "title": "Thallus",
+          "summary": "Directory profile. Biographical details and source assessments await editorial research.",
+          "kind": "Directory profile",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "person.thallus",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "Historical witnesses"
+          ],
+          "related": []
+        },
+        {
+          "id": "profile.phlegon-of-tralles",
+          "category": "m06.c1",
+          "title": "Phlegon of Tralles",
+          "summary": "Directory profile. Biographical details and source assessments await editorial research.",
+          "kind": "Directory profile",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "person.phlegon-of-tralles",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "Historical witnesses"
+          ],
+          "related": []
+        },
+        {
+          "id": "profile.mara-bar-serapion",
+          "category": "m06.c1",
+          "title": "Mara bar Serapion",
+          "summary": "Directory profile. Biographical details and source assessments await editorial research.",
+          "kind": "Directory profile",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "person.mara-bar-serapion",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "Historical witnesses"
+          ],
+          "related": []
+        },
+        {
+          "id": "profile.lucian-of-samosata",
+          "category": "m06.c1",
+          "title": "Lucian of Samosata",
+          "summary": "Directory profile. Biographical details and source assessments await editorial research.",
+          "kind": "Directory profile",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "person.lucian-of-samosata",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "Historical witnesses"
+          ],
+          "related": []
+        },
+        {
+          "id": "profile.celsus",
+          "category": "m06.c1",
+          "title": "Celsus",
+          "summary": "Directory profile. Biographical details and source assessments await editorial research.",
+          "kind": "Directory profile",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "person.celsus",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "Historical witnesses"
+          ],
+          "related": []
+        },
+        {
+          "id": "profile.justus-of-tiberias",
+          "category": "m06.c1",
+          "title": "Justus of Tiberias",
+          "summary": "Directory profile. Biographical details and source assessments await editorial research.",
+          "kind": "Directory profile",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "person.justus-of-tiberias",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "Historical witnesses"
+          ],
+          "related": []
+        },
+        {
+          "id": "study.josephus",
+          "category": "m06.c4",
+          "title": "Assessing a passage in Josephus",
+          "summary": "A demonstration worksheet for investigating a passage’s wording, transmission, and interpretation.",
+          "kind": "Demonstration",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-09",
+          "fields": {
+            "Original claim": "What can the passage in Jewish Antiquities establish?",
+            "Quick response": "Identify the passage and edition, then distinguish the transmitted text from any proposed reconstruction.",
+            "Academic response": "Record manuscript witnesses, translations, and attributed scholarly arguments before drawing a reliability judgment."
+          },
+          "refs": [
+            {
+              "entity": "citation.antiquities",
+              "role": "Primary-source evidence"
+            },
+            {
+              "entity": "writing.antiquities",
+              "role": "Primary-source evidence"
+            },
+            {
+              "entity": "person.flavius-josephus",
+              "role": "Primary-source evidence"
+            }
+          ],
+          "tags": [
+            "Testimonium Flavianum",
+            "Josephus",
+            "transmission"
+          ],
+          "related": [
+            "profile.flavius-josephus"
+          ]
+        }
+      ]
+    }
+  ]
+}

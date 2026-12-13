@@ -1,0 +1,4 @@
+site/** linguist-generated=true
+/index.html linguist-generated=true
+/offline.js linguist-generated=true
+/sqlite3.wasm linguist-generated=true

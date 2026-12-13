@@ -10,3 +10,4 @@
 - Added quick and academic debate responses, reference copying, per-device display preferences, bundled Unicode fonts and source notices.
 - Added Flutter tests and documentation for the database, import format, design system, editorial practice, proposed licenses and next milestones.
 - Added a self-hosted release build with a browser offline cache and a startup message for concurrent tabs.
+- Added a GitHub Pages entry page and a repeatable staging command for deployments from the root of `main`.

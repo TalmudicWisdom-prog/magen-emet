@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/magen-emet/site/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Magen Emet — Jewish Scriptural Defense &amp; Historical Research.">
+  <meta name="theme-color" content="#192e40">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <title>Magen Emet</title>
+  <style>body{margin:0;background:#f8f7f2;color:#192e40}#startup{position:fixed;inset:0;display:grid;place-content:center;font:20px Georgia,serif;padding:30px;text-align:center}</style>
+</head>
+<body>
+  <div id="startup">
+    <p id="status" role="status">Opening Magen Emet…</p>
+    <button id="retry" hidden onclick="location.reload()">Try again</button>
+  </div>
+  <script>
+    function showStartupFailure() {
+      const status = document.getElementById('status');
+      if (status) {
+        status.textContent = 'The library could not start. Check that the preview is running and local storage is available, then try again.';
+        document.getElementById('retry').hidden = false;
+      }
+    }
+  </script>
+  <script src="flutter_bootstrap.js" async onerror="showStartupFailure()"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('../offline.js');</script>
+</body>
+</html>
+

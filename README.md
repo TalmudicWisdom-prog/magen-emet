@@ -33,7 +33,16 @@ Open `http://localhost:3000` on the machine serving the build. The worker caches
 
 ## GitHub Pages
 
-The source lives on `main`. GitHub Pages serves the root of the separate `gh-pages` branch. To prepare an update, run `./tool/build_web.sh --base-href /magen-emet/` from the source checkout. Publish the contents of `build/web/` at the root of `gh-pages`, keeping the empty `.nojekyll` file. Pushing to `main` alone does not rebuild the site.
+GitHub Pages can serve **main → /(root)** directly. The root `index.html` launches the web build in `site/`. The offline worker and SQLite runtime are next to the entry page. The empty `.nojekyll` file enables static publishing. To refresh this snapshot from the Flutter source, run the following from the project root.
+
+```sh
+./tool/build_web.sh --base-href /magen-emet/
+python3 tool/cache_web.py build/web --pages
+```
+
+Review and commit the generated `site/`, `index.html`, `offline.js`, `sqlite3.wasm` and `.nojekyll` on `main`. Remove any obsolete generated files from `site/`. Test at the `/magen-emet/` path with an online launch and offline reload. GitHub serves committed files without running Flutter.
+
+The separate `gh-pages` branch also contains a standalone build. If Pages is configured for **gh-pages → /(root)**, publish the contents of `build/web/` directly at that branch's root, keeping `.nojekyll`. Check the active branch under **Settings → Pages** before releasing.
 
 ## Project layout
 

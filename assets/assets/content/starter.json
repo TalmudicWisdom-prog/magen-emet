@@ -3,7 +3,7 @@
   "packages": [
     {
       "id": "magen.starter",
-      "version": 1,
+      "version": 2,
       "sources": [
         {
           "id": "src.project",
@@ -24,11 +24,12 @@
         },
         {
           "id": "src.mythicism-pdf",
-          "title": "Mythicism Complete searchable PDF",
-          "attribution": "Edition and rights holder to verify",
-          "license": "Edition-specific terms pending review",
-          "status": "Pending",
-          "verification": "Pending verification"
+          "title": "Mythicism Complete · Searchable PDF",
+          "attribution": "Searchable capture of mythicism.web.app · 108 pages",
+          "license": "The project owner confirmed permission to redistribute this PDF. Original terms apply. Reuse rights beyond redistribution are unverified.",
+          "status": "Permission documented",
+          "verification": "Pending verification",
+          "url": "https://mythicism.web.app/"
         },
         {
           "id": "src.sefaria",
@@ -109,6 +110,46 @@
           "attribution": "Register each publication and its rights holder before import",
           "license": "Edition-specific terms pending review",
           "status": "Pending",
+          "verification": "Pending verification"
+        },
+        {
+          "id": "src.pdf.nt",
+          "title": "Contradictions in the NT",
+          "attribution": "Study guide supplied to Magen Emet. No individual author is credited. · 21 pages",
+          "license": "The project owner confirmed permission to redistribute this PDF. Original terms apply. Reuse rights beyond redistribution are unverified.",
+          "status": "Permission documented",
+          "verification": "Pending verification"
+        },
+        {
+          "id": "src.pdf.hebrew",
+          "title": "Hebrew Misreadings & Translation Disputes",
+          "attribution": "Study guide supplied to Magen Emet. No individual author is credited. · 12 pages",
+          "license": "The project owner confirmed permission to redistribute this PDF. Original terms apply. Reuse rights beyond redistribution are unverified.",
+          "status": "Permission documented",
+          "verification": "Pending verification"
+        },
+        {
+          "id": "src.pdf.prophecy",
+          "title": "Prophecies Misquoted in the NT",
+          "attribution": "Study guide supplied to Magen Emet. No individual author is credited. · 13 pages",
+          "license": "The project owner confirmed permission to redistribute this PDF. Original terms apply. Reuse rights beyond redistribution are unverified.",
+          "status": "Permission documented",
+          "verification": "Pending verification"
+        },
+        {
+          "id": "src.pdf.early",
+          "title": "Early Christian Councils Illustrated",
+          "attribution": "Study guide supplied to Magen Emet. No individual author is credited. · 6 pages",
+          "license": "The project owner confirmed permission to redistribute this PDF. Original terms apply. Reuse rights beyond redistribution are unverified.",
+          "status": "Permission documented",
+          "verification": "Pending verification"
+        },
+        {
+          "id": "src.pdf.councils",
+          "title": "The 21 Ecumenical Councils",
+          "attribution": "Study guide supplied to Magen Emet. No individual author is credited. · 38 pages",
+          "license": "The project owner confirmed permission to redistribute this PDF. Original terms apply. Reuse rights beyond redistribution are unverified.",
+          "status": "Permission documented",
           "verification": "Pending verification"
         }
       ],
@@ -562,6 +603,903 @@
               "role": "Work cited"
             }
           ]
+        },
+        {
+          "id": "publication.nt",
+          "kind": "publication",
+          "title": "Contradictions in the NT",
+          "source": "src.pdf.nt",
+          "fields": {
+            "Resource type": "Study guide · PDF · 21 pages",
+            "Bibliography": "Contradictions_in_the_NT_100_Verse_Comparisons.pdf"
+          },
+          "links": []
+        },
+        {
+          "id": "publication.hebrew",
+          "kind": "publication",
+          "title": "Hebrew Misreadings & Translation Disputes",
+          "source": "src.pdf.hebrew",
+          "fields": {
+            "Resource type": "Study guide · PDF · 12 pages",
+            "Bibliography": "Hebrew_Misreadings_in_Christian_Interpretations_of_the_Tanakh.pdf"
+          },
+          "links": []
+        },
+        {
+          "id": "publication.prophecy",
+          "kind": "publication",
+          "title": "Prophecies Misquoted in the NT",
+          "source": "src.pdf.prophecy",
+          "fields": {
+            "Resource type": "Study guide · PDF · 13 pages",
+            "Bibliography": "Prophecies_Misquoted_in_the_NT.pdf"
+          },
+          "links": []
+        },
+        {
+          "id": "publication.early",
+          "kind": "publication",
+          "title": "Early Christian Councils Illustrated",
+          "source": "src.pdf.early",
+          "fields": {
+            "Resource type": "Study guide · PDF · 6 pages",
+            "Bibliography": "Early_Christian_Councils_Illustrated.pdf"
+          },
+          "links": []
+        },
+        {
+          "id": "publication.councils",
+          "kind": "publication",
+          "title": "The 21 Ecumenical Councils",
+          "source": "src.pdf.councils",
+          "fields": {
+            "Resource type": "Study guide · PDF · 38 pages",
+            "Bibliography": "21_Ecumenical_Councils_Academic_Study_Guide.pdf",
+            "Year": "2026"
+          },
+          "links": []
+        },
+        {
+          "id": "publication.mythicism",
+          "kind": "publication",
+          "title": "Mythicism Complete · Searchable PDF",
+          "source": "src.mythicism-pdf",
+          "fields": {
+            "Resource type": "Website capture · PDF · 108 pages",
+            "Bibliography": "mythicism_complete_searchable.pdf",
+            "URL": "https://mythicism.web.app/"
+          },
+          "links": []
+        },
+        {
+          "id": "event.nicaea-i",
+          "kind": "event",
+          "title": "Nicaea I",
+          "source": "src.project",
+          "fields": {
+            "Date": "325 CE",
+            "Sort year": "325",
+            "Dispute": "The Son's relationship to the Father",
+            "Place": "Nicaea (Iznik, Türkiye)"
+          },
+          "links": []
+        },
+        {
+          "id": "citation.councils.p6",
+          "kind": "citation",
+          "title": "The 21 Ecumenical Councils · p. 6",
+          "source": "src.pdf.councils",
+          "fields": {
+            "Locator": "p. 6",
+            "Bibliographic reference": "The 21 Ecumenical Councils"
+          },
+          "links": [
+            {
+              "target": "publication.councils",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "citation.early.p4",
+          "kind": "citation",
+          "title": "Early Christian Councils Illustrated · p. 4",
+          "source": "src.pdf.early",
+          "fields": {
+            "Locator": "p. 4",
+            "Bibliographic reference": "Early Christian Councils Illustrated"
+          },
+          "links": [
+            {
+              "target": "publication.early",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "event.constantinople-i",
+          "kind": "event",
+          "title": "Constantinople I",
+          "source": "src.project",
+          "fields": {
+            "Date": "381 CE",
+            "Sort year": "381",
+            "Dispute": "Trinity and the Holy Spirit",
+            "Place": "Constantinople (Istanbul, Türkiye)"
+          },
+          "links": []
+        },
+        {
+          "id": "citation.councils.p7",
+          "kind": "citation",
+          "title": "The 21 Ecumenical Councils · p. 7",
+          "source": "src.pdf.councils",
+          "fields": {
+            "Locator": "p. 7",
+            "Bibliographic reference": "The 21 Ecumenical Councils"
+          },
+          "links": [
+            {
+              "target": "publication.councils",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "event.ephesus",
+          "kind": "event",
+          "title": "Ephesus",
+          "source": "src.project",
+          "fields": {
+            "Date": "431 CE",
+            "Sort year": "431",
+            "Dispute": "Unity of Christ and the title Theotokos",
+            "Place": "Ephesus (near Selçuk, Türkiye)"
+          },
+          "links": []
+        },
+        {
+          "id": "citation.councils.p8",
+          "kind": "citation",
+          "title": "The 21 Ecumenical Councils · p. 8",
+          "source": "src.pdf.councils",
+          "fields": {
+            "Locator": "p. 8",
+            "Bibliographic reference": "The 21 Ecumenical Councils"
+          },
+          "links": [
+            {
+              "target": "publication.councils",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "event.chalcedon",
+          "kind": "event",
+          "title": "Chalcedon",
+          "source": "src.project",
+          "fields": {
+            "Date": "451 CE",
+            "Sort year": "451",
+            "Dispute": "One person, two natures",
+            "Place": "Chalcedon (Kadiköy, Istanbul, Türkiye)"
+          },
+          "links": []
+        },
+        {
+          "id": "citation.councils.p9",
+          "kind": "citation",
+          "title": "The 21 Ecumenical Councils · p. 9",
+          "source": "src.pdf.councils",
+          "fields": {
+            "Locator": "p. 9",
+            "Bibliographic reference": "The 21 Ecumenical Councils"
+          },
+          "links": [
+            {
+              "target": "publication.councils",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "event.constantinople-ii",
+          "kind": "event",
+          "title": "Constantinople II",
+          "source": "src.project",
+          "fields": {
+            "Date": "553 CE",
+            "Sort year": "553",
+            "Dispute": "The Three Chapters controversy",
+            "Place": "Constantinople (Istanbul, Türkiye)"
+          },
+          "links": []
+        },
+        {
+          "id": "citation.councils.p10",
+          "kind": "citation",
+          "title": "The 21 Ecumenical Councils · p. 10",
+          "source": "src.pdf.councils",
+          "fields": {
+            "Locator": "p. 10",
+            "Bibliographic reference": "The 21 Ecumenical Councils"
+          },
+          "links": [
+            {
+              "target": "publication.councils",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "event.constantinople-iii",
+          "kind": "event",
+          "title": "Constantinople III",
+          "source": "src.project",
+          "fields": {
+            "Date": "680–681 CE",
+            "Sort year": "680",
+            "Dispute": "Two wills and operations in Christ",
+            "Place": "Constantinople (Istanbul, Türkiye)"
+          },
+          "links": []
+        },
+        {
+          "id": "citation.councils.p11",
+          "kind": "citation",
+          "title": "The 21 Ecumenical Councils · p. 11",
+          "source": "src.pdf.councils",
+          "fields": {
+            "Locator": "p. 11",
+            "Bibliographic reference": "The 21 Ecumenical Councils"
+          },
+          "links": [
+            {
+              "target": "publication.councils",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "event.nicaea-ii",
+          "kind": "event",
+          "title": "Nicaea II",
+          "source": "src.project",
+          "fields": {
+            "Date": "787 CE",
+            "Sort year": "787",
+            "Dispute": "Icons and the limits of veneration",
+            "Place": "Nicaea (Iznik, Türkiye)"
+          },
+          "links": []
+        },
+        {
+          "id": "citation.councils.p12",
+          "kind": "citation",
+          "title": "The 21 Ecumenical Councils · p. 12",
+          "source": "src.pdf.councils",
+          "fields": {
+            "Locator": "p. 12",
+            "Bibliographic reference": "The 21 Ecumenical Councils"
+          },
+          "links": [
+            {
+              "target": "publication.councils",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "event.constantinople-iv",
+          "kind": "event",
+          "title": "Constantinople IV",
+          "source": "src.project",
+          "fields": {
+            "Date": "869–870 CE",
+            "Sort year": "869",
+            "Dispute": "Patriarchal legitimacy and jurisdiction",
+            "Place": "Constantinople (Istanbul, Türkiye)"
+          },
+          "links": []
+        },
+        {
+          "id": "citation.councils.p13",
+          "kind": "citation",
+          "title": "The 21 Ecumenical Councils · p. 13",
+          "source": "src.pdf.councils",
+          "fields": {
+            "Locator": "p. 13",
+            "Bibliographic reference": "The 21 Ecumenical Councils"
+          },
+          "links": [
+            {
+              "target": "publication.councils",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "event.lateran-i",
+          "kind": "event",
+          "title": "Lateran I",
+          "source": "src.project",
+          "fields": {
+            "Date": "1123 CE",
+            "Sort year": "1123",
+            "Dispute": "Investiture and church reform",
+            "Place": "Lateran Basilica, Rome"
+          },
+          "links": []
+        },
+        {
+          "id": "citation.councils.p14",
+          "kind": "citation",
+          "title": "The 21 Ecumenical Councils · p. 14",
+          "source": "src.pdf.councils",
+          "fields": {
+            "Locator": "p. 14",
+            "Bibliographic reference": "The 21 Ecumenical Councils"
+          },
+          "links": [
+            {
+              "target": "publication.councils",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "event.lateran-ii",
+          "kind": "event",
+          "title": "Lateran II",
+          "source": "src.project",
+          "fields": {
+            "Date": "1139 CE",
+            "Sort year": "1139",
+            "Dispute": "Papal schism and discipline",
+            "Place": "Lateran Basilica, Rome"
+          },
+          "links": []
+        },
+        {
+          "id": "citation.councils.p15",
+          "kind": "citation",
+          "title": "The 21 Ecumenical Councils · p. 15",
+          "source": "src.pdf.councils",
+          "fields": {
+            "Locator": "p. 15",
+            "Bibliographic reference": "The 21 Ecumenical Councils"
+          },
+          "links": [
+            {
+              "target": "publication.councils",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "event.lateran-iii",
+          "kind": "event",
+          "title": "Lateran III",
+          "source": "src.project",
+          "fields": {
+            "Date": "1179 CE",
+            "Sort year": "1179",
+            "Dispute": "Papal elections, dissent and reform",
+            "Place": "Lateran Basilica, Rome"
+          },
+          "links": []
+        },
+        {
+          "id": "citation.councils.p16",
+          "kind": "citation",
+          "title": "The 21 Ecumenical Councils · p. 16",
+          "source": "src.pdf.councils",
+          "fields": {
+            "Locator": "p. 16",
+            "Bibliographic reference": "The 21 Ecumenical Councils"
+          },
+          "links": [
+            {
+              "target": "publication.councils",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "event.lateran-iv",
+          "kind": "event",
+          "title": "Lateran IV",
+          "source": "src.project",
+          "fields": {
+            "Date": "1215 CE",
+            "Sort year": "1215",
+            "Dispute": "Doctrine, reform and regulated minorities",
+            "Place": "Lateran Basilica, Rome"
+          },
+          "links": []
+        },
+        {
+          "id": "citation.councils.p17",
+          "kind": "citation",
+          "title": "The 21 Ecumenical Councils · p. 17",
+          "source": "src.pdf.councils",
+          "fields": {
+            "Locator": "p. 17",
+            "Bibliographic reference": "The 21 Ecumenical Councils"
+          },
+          "links": [
+            {
+              "target": "publication.councils",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "event.lyons-i",
+          "kind": "event",
+          "title": "Lyons I",
+          "source": "src.project",
+          "fields": {
+            "Date": "1245 CE",
+            "Sort year": "1245",
+            "Dispute": "Papal authority and imperial conflict",
+            "Place": "Lyon, France"
+          },
+          "links": []
+        },
+        {
+          "id": "citation.councils.p18",
+          "kind": "citation",
+          "title": "The 21 Ecumenical Councils · p. 18",
+          "source": "src.pdf.councils",
+          "fields": {
+            "Locator": "p. 18",
+            "Bibliographic reference": "The 21 Ecumenical Councils"
+          },
+          "links": [
+            {
+              "target": "publication.councils",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "event.lyons-ii",
+          "kind": "event",
+          "title": "Lyons II",
+          "source": "src.project",
+          "fields": {
+            "Date": "1274 CE",
+            "Sort year": "1274",
+            "Dispute": "East–West reunion and papal elections",
+            "Place": "Lyon, France"
+          },
+          "links": []
+        },
+        {
+          "id": "citation.councils.p19",
+          "kind": "citation",
+          "title": "The 21 Ecumenical Councils · p. 19",
+          "source": "src.pdf.councils",
+          "fields": {
+            "Locator": "p. 19",
+            "Bibliographic reference": "The 21 Ecumenical Councils"
+          },
+          "links": [
+            {
+              "target": "publication.councils",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "event.vienne",
+          "kind": "event",
+          "title": "Vienne",
+          "source": "src.project",
+          "fields": {
+            "Date": "1311–1312 CE",
+            "Sort year": "1311",
+            "Dispute": "Templars, ecclesiastical reform and poverty",
+            "Place": "Vienne, France"
+          },
+          "links": []
+        },
+        {
+          "id": "citation.councils.p20",
+          "kind": "citation",
+          "title": "The 21 Ecumenical Councils · p. 20",
+          "source": "src.pdf.councils",
+          "fields": {
+            "Locator": "p. 20",
+            "Bibliographic reference": "The 21 Ecumenical Councils"
+          },
+          "links": [
+            {
+              "target": "publication.councils",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "event.constance",
+          "kind": "event",
+          "title": "Constance",
+          "source": "src.project",
+          "fields": {
+            "Date": "1414–1418 CE",
+            "Sort year": "1414",
+            "Dispute": "Western Schism and conciliar authority",
+            "Place": "Konstanz, Germany"
+          },
+          "links": []
+        },
+        {
+          "id": "citation.councils.p21",
+          "kind": "citation",
+          "title": "The 21 Ecumenical Councils · p. 21",
+          "source": "src.pdf.councils",
+          "fields": {
+            "Locator": "p. 21",
+            "Bibliographic reference": "The 21 Ecumenical Councils"
+          },
+          "links": [
+            {
+              "target": "publication.councils",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "event.basel-ferrara-florence",
+          "kind": "event",
+          "title": "Basel–Ferrara–Florence",
+          "source": "src.project",
+          "fields": {
+            "Date": "1431–1445 CE",
+            "Sort year": "1431",
+            "Dispute": "Conciliarism and East–West reunion",
+            "Place": "Basel, Ferrara, Florence and Rome"
+          },
+          "links": []
+        },
+        {
+          "id": "citation.councils.p22",
+          "kind": "citation",
+          "title": "The 21 Ecumenical Councils · p. 22",
+          "source": "src.pdf.councils",
+          "fields": {
+            "Locator": "p. 22",
+            "Bibliographic reference": "The 21 Ecumenical Councils"
+          },
+          "links": [
+            {
+              "target": "publication.councils",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "event.lateran-v",
+          "kind": "event",
+          "title": "Lateran V",
+          "source": "src.project",
+          "fields": {
+            "Date": "1512–1517 CE",
+            "Sort year": "1512",
+            "Dispute": "Reform, papal authority and printing",
+            "Place": "Lateran Basilica, Rome"
+          },
+          "links": []
+        },
+        {
+          "id": "citation.councils.p23",
+          "kind": "citation",
+          "title": "The 21 Ecumenical Councils · p. 23",
+          "source": "src.pdf.councils",
+          "fields": {
+            "Locator": "p. 23",
+            "Bibliographic reference": "The 21 Ecumenical Councils"
+          },
+          "links": [
+            {
+              "target": "publication.councils",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "event.trent",
+          "kind": "event",
+          "title": "Trent",
+          "source": "src.project",
+          "fields": {
+            "Date": "1545–1563 CE",
+            "Sort year": "1545",
+            "Dispute": "Catholic reform and Protestant Reformation",
+            "Place": "Trento, Italy (with sessions at Bologna)"
+          },
+          "links": []
+        },
+        {
+          "id": "citation.councils.p24",
+          "kind": "citation",
+          "title": "The 21 Ecumenical Councils · p. 24",
+          "source": "src.pdf.councils",
+          "fields": {
+            "Locator": "p. 24",
+            "Bibliographic reference": "The 21 Ecumenical Councils"
+          },
+          "links": [
+            {
+              "target": "publication.councils",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "citation.early.p5",
+          "kind": "citation",
+          "title": "Early Christian Councils Illustrated · p. 5",
+          "source": "src.pdf.early",
+          "fields": {
+            "Locator": "p. 5",
+            "Bibliographic reference": "Early Christian Councils Illustrated"
+          },
+          "links": [
+            {
+              "target": "publication.early",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "event.vatican-i",
+          "kind": "event",
+          "title": "Vatican I",
+          "source": "src.project",
+          "fields": {
+            "Date": "1869–1870 CE",
+            "Sort year": "1869",
+            "Dispute": "Faith, reason, papal jurisdiction and infallibility",
+            "Place": "Vatican, Rome"
+          },
+          "links": []
+        },
+        {
+          "id": "citation.councils.p25",
+          "kind": "citation",
+          "title": "The 21 Ecumenical Councils · p. 25",
+          "source": "src.pdf.councils",
+          "fields": {
+            "Locator": "p. 25",
+            "Bibliographic reference": "The 21 Ecumenical Councils"
+          },
+          "links": [
+            {
+              "target": "publication.councils",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "event.vatican-ii",
+          "kind": "event",
+          "title": "Vatican II",
+          "source": "src.project",
+          "fields": {
+            "Date": "1962–1965 CE",
+            "Sort year": "1962",
+            "Dispute": "Church renewal and relations with the modern world",
+            "Place": "Vatican, Rome"
+          },
+          "links": []
+        },
+        {
+          "id": "citation.councils.p26",
+          "kind": "citation",
+          "title": "The 21 Ecumenical Councils · p. 26",
+          "source": "src.pdf.councils",
+          "fields": {
+            "Locator": "p. 26",
+            "Bibliographic reference": "The 21 Ecumenical Councils"
+          },
+          "links": [
+            {
+              "target": "publication.councils",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "event.jerusalem",
+          "kind": "event",
+          "title": "Jerusalem assembly",
+          "source": "src.project",
+          "fields": {
+            "Date": "c. 48–50 CE",
+            "Sort year": "48",
+            "Dispute": "Gentile converts and circumcision in Acts 15"
+          },
+          "links": []
+        },
+        {
+          "id": "citation.early.p2",
+          "kind": "citation",
+          "title": "Early Christian Councils Illustrated · p. 2",
+          "source": "src.pdf.early",
+          "fields": {
+            "Locator": "p. 2",
+            "Bibliographic reference": "Early Christian Councils Illustrated"
+          },
+          "links": [
+            {
+              "target": "publication.early",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "event.rome",
+          "kind": "event",
+          "title": "Assembly at Rome",
+          "source": "src.project",
+          "fields": {
+            "Date": "c. 144 CE",
+            "Sort year": "144",
+            "Dispute": "Marcion and the Roman congregation"
+          },
+          "links": []
+        },
+        {
+          "id": "event.pascha",
+          "kind": "event",
+          "title": "Synods on the date of Easter",
+          "source": "src.project",
+          "fields": {
+            "Date": "c. 190–198 CE",
+            "Sort year": "190",
+            "Dispute": "Paschal observance and 14 Nisan"
+          },
+          "links": []
+        },
+        {
+          "id": "event.carthage-251",
+          "kind": "event",
+          "title": "Carthage",
+          "source": "src.project",
+          "fields": {
+            "Date": "251 CE",
+            "Sort year": "251",
+            "Dispute": "Readmission after persecution"
+          },
+          "links": []
+        },
+        {
+          "id": "citation.early.p3",
+          "kind": "citation",
+          "title": "Early Christian Councils Illustrated · p. 3",
+          "source": "src.pdf.early",
+          "fields": {
+            "Locator": "p. 3",
+            "Bibliographic reference": "Early Christian Councils Illustrated"
+          },
+          "links": [
+            {
+              "target": "publication.early",
+              "role": "Publication"
+            }
+          ]
+        },
+        {
+          "id": "event.carthage-255",
+          "kind": "event",
+          "title": "Carthage",
+          "source": "src.project",
+          "fields": {
+            "Date": "255–256 CE",
+            "Sort year": "255",
+            "Dispute": "Cyprian and the question of rebaptism"
+          },
+          "links": []
+        },
+        {
+          "id": "event.antioch",
+          "kind": "event",
+          "title": "Antioch",
+          "source": "src.project",
+          "fields": {
+            "Date": "264–268 CE",
+            "Sort year": "264",
+            "Dispute": "Proceedings concerning Paul of Samosata"
+          },
+          "links": []
+        },
+        {
+          "id": "event.elvira",
+          "kind": "event",
+          "title": "Elvira",
+          "source": "src.project",
+          "fields": {
+            "Date": "c. 305–306 CE",
+            "Sort year": "305",
+            "Dispute": "Disciplinary canons and Jewish–Christian relations"
+          },
+          "links": []
+        },
+        {
+          "id": "event.arles",
+          "kind": "event",
+          "title": "Arles",
+          "source": "src.project",
+          "fields": {
+            "Date": "314 CE",
+            "Sort year": "314",
+            "Dispute": "Donatism and baptism"
+          },
+          "links": []
+        },
+        {
+          "id": "event.ancyra",
+          "kind": "event",
+          "title": "Ancyra",
+          "source": "src.project",
+          "fields": {
+            "Date": "314 CE",
+            "Sort year": "314",
+            "Dispute": "Penitential discipline"
+          },
+          "links": []
+        },
+        {
+          "id": "event.laodicea",
+          "kind": "event",
+          "title": "Laodicea",
+          "source": "src.project",
+          "fields": {
+            "Date": "c. 363–364 CE",
+            "Sort year": "363",
+            "Dispute": "Sabbath observance and festival practices in canons 29, 37 and 38"
+          },
+          "links": []
+        },
+        {
+          "id": "event.hippo",
+          "kind": "event",
+          "title": "Hippo",
+          "source": "src.project",
+          "fields": {
+            "Date": "393 CE",
+            "Sort year": "393",
+            "Dispute": "The regional list of scriptural books"
+          },
+          "links": []
+        },
+        {
+          "id": "event.carthage-397",
+          "kind": "event",
+          "title": "Carthage",
+          "source": "src.project",
+          "fields": {
+            "Date": "397 CE",
+            "Sort year": "397",
+            "Dispute": "The North African scriptural canon"
+          },
+          "links": []
+        },
+        {
+          "id": "event.carthage-419",
+          "kind": "event",
+          "title": "Carthage",
+          "source": "src.project",
+          "fields": {
+            "Date": "419 CE",
+            "Sort year": "419",
+            "Dispute": "Reception of earlier African lists of scripture"
+          },
+          "links": []
         }
       ],
       "entries": [
@@ -1255,6 +2193,1283 @@
           ],
           "related": [
             "profile.flavius-josephus"
+          ]
+        },
+        {
+          "id": "document.nt",
+          "category": "m14.c13",
+          "title": "Contradictions in the NT",
+          "summary": "100 side-by-side comparisons of genealogies, narratives, teachings and other passages. Check the speakers, chronology and surrounding verses before deciding whether the accounts conflict.",
+          "kind": "Research",
+          "source": "src.pdf.nt",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "publication.nt",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "PDF",
+            "New Testament",
+            "100 verse comparisons",
+            "Gospel genealogies",
+            "resurrection",
+            "Paul",
+            "James"
+          ],
+          "related": [
+            "study.genealogy",
+            "document.prophecy"
+          ]
+        },
+        {
+          "id": "document.hebrew",
+          "category": "m14.c13",
+          "title": "Hebrew Misreadings & Translation Disputes",
+          "summary": "51 comparisons of Christian readings and the 1917 JPS Tanakh. Use the Hebrew cues to investigate wording, verse numbering, context and differences between textual traditions.",
+          "kind": "Research",
+          "source": "src.pdf.hebrew",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "publication.hebrew",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "PDF",
+            "Biblical Hebrew",
+            "Christian interpretations of the Tanakh",
+            "KJV",
+            "JPS 1917",
+            "translation"
+          ],
+          "related": [
+            "study.isaiah",
+            "document.prophecy"
+          ]
+        },
+        {
+          "id": "document.prophecy",
+          "category": "m14.c13",
+          "title": "Prophecies Misquoted in the NT",
+          "summary": "58 pairings of New Testament passages and Tanakh references. The title expresses the compiler’s view. Examine quotation, allusion and later interpretation separately. These pairings do not establish Jewish messianic requirements.",
+          "kind": "Research",
+          "source": "src.pdf.prophecy",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "publication.prophecy",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "PDF",
+            "prophecy",
+            "New Testament",
+            "JPS 1917",
+            "KJV",
+            "fulfillment claims",
+            "Tanakh"
+          ],
+          "related": [
+            "study.isaiah",
+            "document.hebrew",
+            "document.nt"
+          ]
+        },
+        {
+          "id": "document.early",
+          "category": "m14.c13",
+          "title": "Early Christian Councils Illustrated",
+          "summary": "An illustrated overview of regional gatherings, the first seven ecumenical councils, canon formation and restrictions on Jewish practices. It includes a later reference to Trent in 1546.",
+          "kind": "Research",
+          "source": "src.pdf.early",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "publication.early",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "PDF",
+            "synods",
+            "canon",
+            "Laodicea",
+            "Nicaea",
+            "Trent"
+          ],
+          "related": [
+            "document.councils"
+          ]
+        },
+        {
+          "id": "document.councils",
+          "category": "m14.c13",
+          "title": "The 21 Ecumenical Councils",
+          "summary": "A study guide from Nicaea I to Vatican II with dossiers, timelines, Jewish historical perspectives and source lists. The count of 21 follows Roman Catholic usage. Other traditions recognize different sets of councils.",
+          "kind": "Research",
+          "source": "src.pdf.councils",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "publication.councils",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "PDF",
+            "academic study guide",
+            "church councils",
+            "Jewish history",
+            "doctrinal development"
+          ],
+          "related": [
+            "document.early"
+          ]
+        },
+        {
+          "id": "document.mythicism",
+          "category": "m14.c8",
+          "title": "Mythicism Complete · Searchable PDF",
+          "summary": "This website capture argues against the historical existence of Jesus. Its claims and interpretations are disputed. Check the cited texts, transmission history and competing explanations independently.",
+          "kind": "Research",
+          "source": "src.mythicism-pdf",
+          "evidence": "Hypothesis",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {},
+          "refs": [
+            {
+              "entity": "publication.mythicism",
+              "role": "Scholarly hypotheses"
+            }
+          ],
+          "tags": [
+            "PDF",
+            "Christian origins",
+            "historical Jesus",
+            "Marcion",
+            "Paul",
+            "stylometry",
+            "Testimonium Flavianum",
+            "mythicism complete searchable"
+          ],
+          "related": [
+            "study.josephus",
+            "study.genealogy",
+            "document.nt"
+          ]
+        },
+        {
+          "id": "council.nicaea-i",
+          "category": "m08.c1",
+          "title": "Nicaea I",
+          "summary": "325 CE · The Son's relationship to the Father",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The guide follows the Roman Catholic numbering of ecumenical councils. Reception varies across Christian traditions."
+          },
+          "refs": [
+            {
+              "entity": "event.nicaea-i",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.councils.p6",
+              "role": "Editorial conclusions"
+            },
+            {
+              "entity": "citation.early.p4",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "325 CE"
+          ],
+          "related": [
+            "document.councils",
+            "document.early"
+          ]
+        },
+        {
+          "id": "council.constantinople-i",
+          "category": "m08.c1",
+          "title": "Constantinople I",
+          "summary": "381 CE · Trinity and the Holy Spirit",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The guide follows the Roman Catholic numbering of ecumenical councils. Reception varies across Christian traditions."
+          },
+          "refs": [
+            {
+              "entity": "event.constantinople-i",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.councils.p7",
+              "role": "Editorial conclusions"
+            },
+            {
+              "entity": "citation.early.p4",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "381 CE"
+          ],
+          "related": [
+            "document.councils",
+            "document.early"
+          ]
+        },
+        {
+          "id": "council.ephesus",
+          "category": "m08.c1",
+          "title": "Ephesus",
+          "summary": "431 CE · Unity of Christ and the title Theotokos",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The guide follows the Roman Catholic numbering of ecumenical councils. Reception varies across Christian traditions."
+          },
+          "refs": [
+            {
+              "entity": "event.ephesus",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.councils.p8",
+              "role": "Editorial conclusions"
+            },
+            {
+              "entity": "citation.early.p4",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "431 CE"
+          ],
+          "related": [
+            "document.councils",
+            "document.early"
+          ]
+        },
+        {
+          "id": "council.chalcedon",
+          "category": "m08.c1",
+          "title": "Chalcedon",
+          "summary": "451 CE · One person, two natures",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The guide follows the Roman Catholic numbering of ecumenical councils. Reception varies across Christian traditions."
+          },
+          "refs": [
+            {
+              "entity": "event.chalcedon",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.councils.p9",
+              "role": "Editorial conclusions"
+            },
+            {
+              "entity": "citation.early.p4",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "451 CE"
+          ],
+          "related": [
+            "document.councils",
+            "document.early"
+          ]
+        },
+        {
+          "id": "council.constantinople-ii",
+          "category": "m08.c1",
+          "title": "Constantinople II",
+          "summary": "553 CE · The Three Chapters controversy",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The guide follows the Roman Catholic numbering of ecumenical councils. Reception varies across Christian traditions."
+          },
+          "refs": [
+            {
+              "entity": "event.constantinople-ii",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.councils.p10",
+              "role": "Editorial conclusions"
+            },
+            {
+              "entity": "citation.early.p4",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "553 CE"
+          ],
+          "related": [
+            "document.councils",
+            "document.early"
+          ]
+        },
+        {
+          "id": "council.constantinople-iii",
+          "category": "m08.c1",
+          "title": "Constantinople III",
+          "summary": "680–681 CE · Two wills and operations in Christ",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The guide follows the Roman Catholic numbering of ecumenical councils. Reception varies across Christian traditions."
+          },
+          "refs": [
+            {
+              "entity": "event.constantinople-iii",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.councils.p11",
+              "role": "Editorial conclusions"
+            },
+            {
+              "entity": "citation.early.p4",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "680–681 CE"
+          ],
+          "related": [
+            "document.councils",
+            "document.early"
+          ]
+        },
+        {
+          "id": "council.nicaea-ii",
+          "category": "m08.c1",
+          "title": "Nicaea II",
+          "summary": "787 CE · Icons and the limits of veneration",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The guide follows the Roman Catholic numbering of ecumenical councils. Reception varies across Christian traditions."
+          },
+          "refs": [
+            {
+              "entity": "event.nicaea-ii",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.councils.p12",
+              "role": "Editorial conclusions"
+            },
+            {
+              "entity": "citation.early.p4",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "787 CE"
+          ],
+          "related": [
+            "document.councils",
+            "document.early"
+          ]
+        },
+        {
+          "id": "council.constantinople-iv",
+          "category": "m08.c1",
+          "title": "Constantinople IV",
+          "summary": "869–870 CE · Patriarchal legitimacy and jurisdiction",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The guide follows the Roman Catholic numbering of ecumenical councils. Reception varies across Christian traditions."
+          },
+          "refs": [
+            {
+              "entity": "event.constantinople-iv",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.councils.p13",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "869–870 CE"
+          ],
+          "related": [
+            "document.councils"
+          ]
+        },
+        {
+          "id": "council.lateran-i",
+          "category": "m08.c1",
+          "title": "Lateran I",
+          "summary": "1123 CE · Investiture and church reform",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The guide follows the Roman Catholic numbering of ecumenical councils. Reception varies across Christian traditions."
+          },
+          "refs": [
+            {
+              "entity": "event.lateran-i",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.councils.p14",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "1123 CE"
+          ],
+          "related": [
+            "document.councils"
+          ]
+        },
+        {
+          "id": "council.lateran-ii",
+          "category": "m08.c1",
+          "title": "Lateran II",
+          "summary": "1139 CE · Papal schism and discipline",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The guide follows the Roman Catholic numbering of ecumenical councils. Reception varies across Christian traditions."
+          },
+          "refs": [
+            {
+              "entity": "event.lateran-ii",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.councils.p15",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "1139 CE"
+          ],
+          "related": [
+            "document.councils"
+          ]
+        },
+        {
+          "id": "council.lateran-iii",
+          "category": "m08.c1",
+          "title": "Lateran III",
+          "summary": "1179 CE · Papal elections, dissent and reform",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The guide follows the Roman Catholic numbering of ecumenical councils. Reception varies across Christian traditions."
+          },
+          "refs": [
+            {
+              "entity": "event.lateran-iii",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.councils.p16",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "1179 CE"
+          ],
+          "related": [
+            "document.councils"
+          ]
+        },
+        {
+          "id": "council.lateran-iv",
+          "category": "m08.c1",
+          "title": "Lateran IV",
+          "summary": "1215 CE · Doctrine, reform and regulated minorities",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The guide follows the Roman Catholic numbering of ecumenical councils. Reception varies across Christian traditions."
+          },
+          "refs": [
+            {
+              "entity": "event.lateran-iv",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.councils.p17",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "1215 CE"
+          ],
+          "related": [
+            "document.councils"
+          ]
+        },
+        {
+          "id": "council.lyons-i",
+          "category": "m08.c1",
+          "title": "Lyons I",
+          "summary": "1245 CE · Papal authority and imperial conflict",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The guide follows the Roman Catholic numbering of ecumenical councils. Reception varies across Christian traditions."
+          },
+          "refs": [
+            {
+              "entity": "event.lyons-i",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.councils.p18",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "1245 CE"
+          ],
+          "related": [
+            "document.councils"
+          ]
+        },
+        {
+          "id": "council.lyons-ii",
+          "category": "m08.c1",
+          "title": "Lyons II",
+          "summary": "1274 CE · East–West reunion and papal elections",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The guide follows the Roman Catholic numbering of ecumenical councils. Reception varies across Christian traditions."
+          },
+          "refs": [
+            {
+              "entity": "event.lyons-ii",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.councils.p19",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "1274 CE"
+          ],
+          "related": [
+            "document.councils"
+          ]
+        },
+        {
+          "id": "council.vienne",
+          "category": "m08.c1",
+          "title": "Vienne",
+          "summary": "1311–1312 CE · Templars, ecclesiastical reform and poverty",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The guide follows the Roman Catholic numbering of ecumenical councils. Reception varies across Christian traditions."
+          },
+          "refs": [
+            {
+              "entity": "event.vienne",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.councils.p20",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "1311–1312 CE"
+          ],
+          "related": [
+            "document.councils"
+          ]
+        },
+        {
+          "id": "council.constance",
+          "category": "m08.c1",
+          "title": "Constance",
+          "summary": "1414–1418 CE · Western Schism and conciliar authority",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The guide follows the Roman Catholic numbering of ecumenical councils. Reception varies across Christian traditions."
+          },
+          "refs": [
+            {
+              "entity": "event.constance",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.councils.p21",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "1414–1418 CE"
+          ],
+          "related": [
+            "document.councils"
+          ]
+        },
+        {
+          "id": "council.basel-ferrara-florence",
+          "category": "m08.c1",
+          "title": "Basel–Ferrara–Florence",
+          "summary": "1431–1445 CE · Conciliarism and East–West reunion",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The guide follows the Roman Catholic numbering of ecumenical councils. Reception varies across Christian traditions."
+          },
+          "refs": [
+            {
+              "entity": "event.basel-ferrara-florence",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.councils.p22",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "1431–1445 CE"
+          ],
+          "related": [
+            "document.councils"
+          ]
+        },
+        {
+          "id": "council.lateran-v",
+          "category": "m08.c1",
+          "title": "Lateran V",
+          "summary": "1512–1517 CE · Reform, papal authority and printing",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The guide follows the Roman Catholic numbering of ecumenical councils. Reception varies across Christian traditions."
+          },
+          "refs": [
+            {
+              "entity": "event.lateran-v",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.councils.p23",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "1512–1517 CE"
+          ],
+          "related": [
+            "document.councils"
+          ]
+        },
+        {
+          "id": "council.trent",
+          "category": "m08.c1",
+          "title": "Trent",
+          "summary": "1545–1563 CE · Catholic reform and Protestant Reformation",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The guide follows the Roman Catholic numbering of ecumenical councils. Reception varies across Christian traditions."
+          },
+          "refs": [
+            {
+              "entity": "event.trent",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.councils.p24",
+              "role": "Editorial conclusions"
+            },
+            {
+              "entity": "citation.early.p5",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "1545–1563 CE"
+          ],
+          "related": [
+            "document.councils",
+            "document.early"
+          ]
+        },
+        {
+          "id": "council.vatican-i",
+          "category": "m08.c1",
+          "title": "Vatican I",
+          "summary": "1869–1870 CE · Faith, reason, papal jurisdiction and infallibility",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The guide follows the Roman Catholic numbering of ecumenical councils. Reception varies across Christian traditions."
+          },
+          "refs": [
+            {
+              "entity": "event.vatican-i",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.councils.p25",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "1869–1870 CE"
+          ],
+          "related": [
+            "document.councils"
+          ]
+        },
+        {
+          "id": "council.vatican-ii",
+          "category": "m08.c1",
+          "title": "Vatican II",
+          "summary": "1962–1965 CE · Church renewal and relations with the modern world",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The guide follows the Roman Catholic numbering of ecumenical councils. Reception varies across Christian traditions."
+          },
+          "refs": [
+            {
+              "entity": "event.vatican-ii",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.councils.p26",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "1962–1965 CE"
+          ],
+          "related": [
+            "document.councils"
+          ]
+        },
+        {
+          "id": "council.jerusalem",
+          "category": "m08.c2",
+          "title": "Jerusalem assembly",
+          "summary": "c. 48–50 CE · Gentile converts and circumcision in Acts 15",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The illustrated guide places this gathering in its regional chronology. Check the dating and the surviving sources before drawing conclusions about later practice."
+          },
+          "refs": [
+            {
+              "entity": "event.jerusalem",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.early.p2",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "c. 48–50 CE"
+          ],
+          "related": [
+            "document.early"
+          ]
+        },
+        {
+          "id": "council.rome",
+          "category": "m08.c2",
+          "title": "Assembly at Rome",
+          "summary": "c. 144 CE · Marcion and the Roman congregation",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The illustrated guide places this gathering in its regional chronology. Check the dating and the surviving sources before drawing conclusions about later practice."
+          },
+          "refs": [
+            {
+              "entity": "event.rome",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.early.p2",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "c. 144 CE"
+          ],
+          "related": [
+            "document.early"
+          ]
+        },
+        {
+          "id": "council.pascha",
+          "category": "m08.c3",
+          "title": "Synods on the date of Easter",
+          "summary": "c. 190–198 CE · Paschal observance and 14 Nisan",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The illustrated guide places this gathering in its regional chronology. Check the dating and the surviving sources before drawing conclusions about later practice."
+          },
+          "refs": [
+            {
+              "entity": "event.pascha",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.early.p2",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "c. 190–198 CE"
+          ],
+          "related": [
+            "document.early"
+          ]
+        },
+        {
+          "id": "council.carthage-251",
+          "category": "m08.c2",
+          "title": "Carthage",
+          "summary": "251 CE · Readmission after persecution",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The illustrated guide places this gathering in its regional chronology. Check the dating and the surviving sources before drawing conclusions about later practice."
+          },
+          "refs": [
+            {
+              "entity": "event.carthage-251",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.early.p3",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "251 CE"
+          ],
+          "related": [
+            "document.early"
+          ]
+        },
+        {
+          "id": "council.carthage-255",
+          "category": "m08.c2",
+          "title": "Carthage",
+          "summary": "255–256 CE · Cyprian and the question of rebaptism",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The illustrated guide places this gathering in its regional chronology. Check the dating and the surviving sources before drawing conclusions about later practice."
+          },
+          "refs": [
+            {
+              "entity": "event.carthage-255",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.early.p3",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "255–256 CE"
+          ],
+          "related": [
+            "document.early"
+          ]
+        },
+        {
+          "id": "council.antioch",
+          "category": "m08.c2",
+          "title": "Antioch",
+          "summary": "264–268 CE · Proceedings concerning Paul of Samosata",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The illustrated guide places this gathering in its regional chronology. Check the dating and the surviving sources before drawing conclusions about later practice."
+          },
+          "refs": [
+            {
+              "entity": "event.antioch",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.early.p3",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "264–268 CE"
+          ],
+          "related": [
+            "document.early"
+          ]
+        },
+        {
+          "id": "council.elvira",
+          "category": "m08.c2",
+          "title": "Elvira",
+          "summary": "c. 305–306 CE · Disciplinary canons and Jewish–Christian relations",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The illustrated guide places this gathering in its regional chronology. Check the dating and the surviving sources before drawing conclusions about later practice."
+          },
+          "refs": [
+            {
+              "entity": "event.elvira",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.early.p3",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "c. 305–306 CE"
+          ],
+          "related": [
+            "document.early"
+          ]
+        },
+        {
+          "id": "council.arles",
+          "category": "m08.c2",
+          "title": "Arles",
+          "summary": "314 CE · Donatism and baptism",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The illustrated guide places this gathering in its regional chronology. Check the dating and the surviving sources before drawing conclusions about later practice."
+          },
+          "refs": [
+            {
+              "entity": "event.arles",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.early.p3",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "314 CE"
+          ],
+          "related": [
+            "document.early"
+          ]
+        },
+        {
+          "id": "council.ancyra",
+          "category": "m08.c2",
+          "title": "Ancyra",
+          "summary": "314 CE · Penitential discipline",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The illustrated guide places this gathering in its regional chronology. Check the dating and the surviving sources before drawing conclusions about later practice."
+          },
+          "refs": [
+            {
+              "entity": "event.ancyra",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.early.p3",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "314 CE"
+          ],
+          "related": [
+            "document.early"
+          ]
+        },
+        {
+          "id": "council.laodicea",
+          "category": "m08.c3",
+          "title": "Laodicea",
+          "summary": "c. 363–364 CE · Sabbath observance and festival practices in canons 29, 37 and 38",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The illustrated guide places this gathering in its regional chronology. Check the dating and the surviving sources before drawing conclusions about later practice."
+          },
+          "refs": [
+            {
+              "entity": "event.laodicea",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.early.p5",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "c. 363–364 CE"
+          ],
+          "related": [
+            "document.early"
+          ]
+        },
+        {
+          "id": "council.hippo",
+          "category": "m08.c6",
+          "title": "Hippo",
+          "summary": "393 CE · The regional list of scriptural books",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The illustrated guide places this gathering in its regional chronology. Check the dating and the surviving sources before drawing conclusions about later practice."
+          },
+          "refs": [
+            {
+              "entity": "event.hippo",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.early.p5",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "393 CE"
+          ],
+          "related": [
+            "document.early"
+          ]
+        },
+        {
+          "id": "council.carthage-397",
+          "category": "m08.c6",
+          "title": "Carthage",
+          "summary": "397 CE · The North African scriptural canon",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The illustrated guide places this gathering in its regional chronology. Check the dating and the surviving sources before drawing conclusions about later practice."
+          },
+          "refs": [
+            {
+              "entity": "event.carthage-397",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.early.p5",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "397 CE"
+          ],
+          "related": [
+            "document.early"
+          ]
+        },
+        {
+          "id": "council.carthage-419",
+          "category": "m08.c6",
+          "title": "Carthage",
+          "summary": "419 CE · Reception of earlier African lists of scripture",
+          "kind": "Research",
+          "source": "src.project",
+          "evidence": "Pending verification",
+          "status": "Draft",
+          "updated": "2026-12-12",
+          "fields": {
+            "Historical context": "The illustrated guide places this gathering in its regional chronology. Check the dating and the surviving sources before drawing conclusions about later practice."
+          },
+          "refs": [
+            {
+              "entity": "event.carthage-419",
+              "role": "Historical inference"
+            },
+            {
+              "entity": "citation.early.p5",
+              "role": "Editorial conclusions"
+            }
+          ],
+          "tags": [
+            "council",
+            "419 CE"
+          ],
+          "related": [
+            "document.early"
           ]
         }
       ]

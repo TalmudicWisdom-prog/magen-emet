@@ -1,0 +1,2 @@
+# magen-emet
+Debate App

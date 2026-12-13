@@ -1,0 +1,522 @@
+[
+  {
+    "id": "m01",
+    "title": "New Testament Contradictions",
+    "description": "Compare parallel accounts, genealogies, and historical details.",
+    "group": "Scripture & language",
+    "categories": [
+      {
+        "id": "m01.c1",
+        "title": "Chronological contradictions"
+      },
+      {
+        "id": "m01.c2",
+        "title": "Genealogical contradictions"
+      },
+      {
+        "id": "m01.c3",
+        "title": "Numerical discrepancies"
+      },
+      {
+        "id": "m01.c4",
+        "title": "Historical inaccuracies"
+      },
+      {
+        "id": "m01.c5",
+        "title": "Geographical discrepancies"
+      },
+      {
+        "id": "m01.c6",
+        "title": "Theological contradictions"
+      },
+      {
+        "id": "m01.c7",
+        "title": "Resurrection accounts"
+      },
+      {
+        "id": "m01.c8",
+        "title": "Conflicting narratives"
+      },
+      {
+        "id": "m01.c9",
+        "title": "Moral and legal inconsistencies"
+      }
+    ]
+  },
+  {
+    "id": "m02",
+    "title": "Tanakh vs. New Testament",
+    "description": "Trace quotations and interpretations across scriptural traditions.",
+    "group": "Scripture & language",
+    "categories": [
+      {
+        "id": "m02.c1",
+        "title": "Incorrect quotations"
+      },
+      {
+        "id": "m02.c2",
+        "title": "Alleged mistranslations"
+      },
+      {
+        "id": "m02.c3",
+        "title": "Contextual misinterpretations"
+      },
+      {
+        "id": "m02.c4",
+        "title": "Altered quotations"
+      },
+      {
+        "id": "m02.c5",
+        "title": "Septuagint differences"
+      },
+      {
+        "id": "m02.c6",
+        "title": "Christian reinterpretations"
+      },
+      {
+        "id": "m02.c7",
+        "title": "Alleged prophetic fulfillment"
+      },
+      {
+        "id": "m02.c8",
+        "title": "Hebrew and Greek textual comparisons"
+      }
+    ]
+  },
+  {
+    "id": "m03",
+    "title": "Messianic Prophecies",
+    "description": "Study Jewish messianic requirements and Christian fulfillment claims.",
+    "group": "Scripture & language",
+    "categories": [
+      {
+        "id": "m03.c1",
+        "title": "Traditional Jewish messianic requirements"
+      },
+      {
+        "id": "m03.c2",
+        "title": "Christian claims of messianic fulfillment"
+      }
+    ]
+  },
+  {
+    "id": "m04",
+    "title": "Translation and Linguistic Analysis",
+    "description": "Investigate original words, grammar, and translation choices.",
+    "group": "Scripture & language",
+    "categories": [
+      {
+        "id": "m04.c1",
+        "title": "Biblical Hebrew"
+      },
+      {
+        "id": "m04.c2",
+        "title": "Aramaic"
+      },
+      {
+        "id": "m04.c3",
+        "title": "Koine Greek"
+      },
+      {
+        "id": "m04.c4",
+        "title": "Latin"
+      }
+    ]
+  },
+  {
+    "id": "m05",
+    "title": "Early Church Fathers",
+    "description": "Browse the writers, surviving works, and transmission of early Christianity.",
+    "group": "History & evidence",
+    "categories": [
+      {
+        "id": "m05.c1",
+        "title": "Writer profiles"
+      },
+      {
+        "id": "m05.c2",
+        "title": "Surviving writings"
+      },
+      {
+        "id": "m05.c3",
+        "title": "Lost writings"
+      },
+      {
+        "id": "m05.c4",
+        "title": "Authorship and transmission"
+      }
+    ]
+  },
+  {
+    "id": "m06",
+    "title": "External Historical Witnesses",
+    "description": "Examine ancient testimony and the sources through which it survives.",
+    "group": "History & evidence",
+    "categories": [
+      {
+        "id": "m06.c1",
+        "title": "Witness profiles"
+      },
+      {
+        "id": "m06.c2",
+        "title": "Original-language passages"
+      },
+      {
+        "id": "m06.c3",
+        "title": "Manuscript provenance"
+      },
+      {
+        "id": "m06.c4",
+        "title": "Reliability assessments"
+      }
+    ]
+  },
+  {
+    "id": "m07",
+    "title": "Christian Origins",
+    "description": "Explore competing accounts of the development of early Christianity.",
+    "group": "History & evidence",
+    "categories": [
+      {
+        "id": "m07.c1",
+        "title": "Historical Jesus research"
+      },
+      {
+        "id": "m07.c2",
+        "title": "Mythicism"
+      },
+      {
+        "id": "m07.c3",
+        "title": "Pauline origins"
+      },
+      {
+        "id": "m07.c4",
+        "title": "Marcion of Sinope"
+      },
+      {
+        "id": "m07.c5",
+        "title": "Simon Magus"
+      },
+      {
+        "id": "m07.c6",
+        "title": "Marcionite priority"
+      },
+      {
+        "id": "m07.c7",
+        "title": "Gnosticism"
+      },
+      {
+        "id": "m07.c8",
+        "title": "Sethianism"
+      },
+      {
+        "id": "m07.c9",
+        "title": "Demiurge theology"
+      },
+      {
+        "id": "m07.c10",
+        "title": "Ebionites"
+      },
+      {
+        "id": "m07.c11",
+        "title": "Docetism"
+      },
+      {
+        "id": "m07.c12",
+        "title": "Early Christian sects"
+      },
+      {
+        "id": "m07.c13",
+        "title": "Gospel development"
+      },
+      {
+        "id": "m07.c14",
+        "title": "Canon formation"
+      },
+      {
+        "id": "m07.c15",
+        "title": "Comparative mythology"
+      }
+    ]
+  },
+  {
+    "id": "m08",
+    "title": "Church Councils and Doctrinal Development",
+    "description": "Follow councils, creeds, and doctrinal decisions through time.",
+    "group": "History & evidence",
+    "categories": [
+      {
+        "id": "m08.c1",
+        "title": "Ecumenical councils"
+      },
+      {
+        "id": "m08.c2",
+        "title": "Regional councils"
+      },
+      {
+        "id": "m08.c3",
+        "title": "Synods"
+      },
+      {
+        "id": "m08.c4",
+        "title": "Doctrinal disputes"
+      },
+      {
+        "id": "m08.c5",
+        "title": "Creeds"
+      },
+      {
+        "id": "m08.c6",
+        "title": "Canonical decisions"
+      },
+      {
+        "id": "m08.c7",
+        "title": "Condemned teachings"
+      },
+      {
+        "id": "m08.c8",
+        "title": "Political and historical context"
+      }
+    ]
+  },
+  {
+    "id": "m09",
+    "title": "Manuscripts and Textual Criticism",
+    "description": "Compare witnesses, variants, dating, and authorship questions.",
+    "group": "History & evidence",
+    "categories": [
+      {
+        "id": "m09.c1",
+        "title": "Biblical manuscripts"
+      },
+      {
+        "id": "m09.c2",
+        "title": "Manuscript dating"
+      },
+      {
+        "id": "m09.c3",
+        "title": "Scribal corrections"
+      },
+      {
+        "id": "m09.c4",
+        "title": "Textual variants"
+      },
+      {
+        "id": "m09.c5",
+        "title": "Potential interpolations"
+      },
+      {
+        "id": "m09.c6",
+        "title": "Disputed authorship"
+      },
+      {
+        "id": "m09.c7",
+        "title": "Pseudepigraphy"
+      },
+      {
+        "id": "m09.c8",
+        "title": "Stylometric analysis"
+      },
+      {
+        "id": "m09.c9",
+        "title": "Manuscript comparisons"
+      }
+    ]
+  },
+  {
+    "id": "m10",
+    "title": "Archaeology and Physical Evidence",
+    "description": "Evaluate material evidence, provenance, and scientific investigations.",
+    "group": "History & evidence",
+    "categories": [
+      {
+        "id": "m10.c1",
+        "title": "Archaeological discoveries"
+      },
+      {
+        "id": "m10.c2",
+        "title": "Ancient inscriptions"
+      },
+      {
+        "id": "m10.c3",
+        "title": "Religious relics"
+      },
+      {
+        "id": "m10.c4",
+        "title": "Shroud of Turin"
+      },
+      {
+        "id": "m10.c5",
+        "title": "Historical artifacts"
+      },
+      {
+        "id": "m10.c6",
+        "title": "Scientific investigations"
+      },
+      {
+        "id": "m10.c7",
+        "title": "Archaeological claims and counterclaims"
+      }
+    ]
+  },
+  {
+    "id": "m11",
+    "title": "Apostolic Succession and Martyrdom",
+    "description": "Trace relationships, early testimony, and conflicting traditions.",
+    "group": "History & evidence",
+    "categories": [
+      {
+        "id": "m11.c1",
+        "title": "Apostolic succession"
+      },
+      {
+        "id": "m11.c2",
+        "title": "Disciples"
+      },
+      {
+        "id": "m11.c3",
+        "title": "Alleged martyrdom accounts"
+      },
+      {
+        "id": "m11.c4",
+        "title": "Historical corroboration"
+      },
+      {
+        "id": "m11.c5",
+        "title": "Source transmission"
+      },
+      {
+        "id": "m11.c6",
+        "title": "Conflicting traditions"
+      },
+      {
+        "id": "m11.c7",
+        "title": "Relationships between apostles and Church Fathers"
+      }
+    ]
+  },
+  {
+    "id": "m12",
+    "title": "Scripture Library",
+    "description": "Read imported passages alongside translations and original texts.",
+    "group": "Scripture & language",
+    "categories": [
+      {
+        "id": "m12.c1",
+        "title": "Translations"
+      },
+      {
+        "id": "m12.c2",
+        "title": "Original languages"
+      }
+    ]
+  },
+  {
+    "id": "m13",
+    "title": "Debate Toolkit",
+    "description": "Find a claim, review the evidence, and copy a concise response.",
+    "group": "Research tools",
+    "categories": [
+      {
+        "id": "m13.c1",
+        "title": "Claim search"
+      },
+      {
+        "id": "m13.c2",
+        "title": "Quick responses"
+      },
+      {
+        "id": "m13.c3",
+        "title": "Academic responses"
+      }
+    ]
+  },
+  {
+    "id": "m14",
+    "title": "Academic Research Library",
+    "description": "Organize primary documents, scholarly publications, and references.",
+    "group": "Research tools",
+    "categories": [
+      {
+        "id": "m14.c1",
+        "title": "Books"
+      },
+      {
+        "id": "m14.c2",
+        "title": "Academic papers"
+      },
+      {
+        "id": "m14.c3",
+        "title": "Peer-reviewed journals"
+      },
+      {
+        "id": "m14.c4",
+        "title": "Historical documents"
+      },
+      {
+        "id": "m14.c5",
+        "title": "Dictionaries"
+      },
+      {
+        "id": "m14.c6",
+        "title": "Lexicons"
+      },
+      {
+        "id": "m14.c7",
+        "title": "Manuscripts"
+      },
+      {
+        "id": "m14.c8",
+        "title": "Research websites"
+      },
+      {
+        "id": "m14.c9",
+        "title": "Bibliographies"
+      },
+      {
+        "id": "m14.c10",
+        "title": "DOI references"
+      },
+      {
+        "id": "m14.c11",
+        "title": "ISBN references"
+      },
+      {
+        "id": "m14.c12",
+        "title": "External source links"
+      }
+    ]
+  },
+  {
+    "id": "m15",
+    "title": "Personal Research",
+    "description": "Return to bookmarks, notes, and your own research collections.",
+    "group": "Research tools",
+    "categories": [
+      {
+        "id": "m15.c1",
+        "title": "Bookmarks"
+      },
+      {
+        "id": "m15.c2",
+        "title": "Favorites"
+      },
+      {
+        "id": "m15.c3",
+        "title": "Personal notes"
+      },
+      {
+        "id": "m15.c4",
+        "title": "Research collections"
+      },
+      {
+        "id": "m15.c5",
+        "title": "Recently viewed entries"
+      },
+      {
+        "id": "m15.c6",
+        "title": "Reading history"
+      }
+    ]
+  }
+]

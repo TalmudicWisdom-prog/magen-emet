@@ -49,88 +49,97 @@ class _HomeScreenState extends State<HomeScreen> {
     final pdfMatches = documentMatches(c, query);
     return PageBody(
       storageKey: 'home',
+      lazy: q.isNotEmpty,
       children: [
         _Hero(
           controller: search,
           changed: (value) => setState(() => query = value),
         ),
+        if (q.isNotEmpty) ...[
+          for (final e in entries)
+            if (lib.document(e.id) == null) ResearchPreview(e),
+          for (final e in entries)
+            if (lib.document(e.id) != null) EntryTile(e),
+          ...pdfMatches,
+        ],
         const SizedBox(height: 14),
-        LayoutBuilder(
-          builder: (c, b) {
-            final wide = b.maxWidth >= 720;
-            final quick = [
-              _Shortcut(
-                Icons.menu_book_outlined,
-                'Scripture reader',
-                'Translations & original texts',
-                LibraryDesign.tones[0],
-                () => openPage(c, const ReaderScreen()),
-              ),
-              _Shortcut(
-                Icons.forum_outlined,
-                'Debate toolkit',
-                'Claims & quick responses',
-                LibraryDesign.tones[1],
-                () => widget.switchTab(2),
-              ),
-              _Shortcut(
-                Icons.bookmarks_outlined,
-                'Personal research',
-                'Bookmarks & notes',
-                LibraryDesign.tones[3],
-                () => widget.switchTab(3),
-              ),
-            ];
-            if (wide) {
-              return Row(
-                children: [
-                  for (var i = 0; i < quick.length; i++) ...[
-                    if (i > 0) const SizedBox(width: 12),
-                    Expanded(child: quick[i]),
+        if (q.isEmpty)
+          LayoutBuilder(
+            builder: (c, b) {
+              final wide = b.maxWidth >= 720;
+              final quick = [
+                _Shortcut(
+                  Icons.menu_book_outlined,
+                  'Scripture reader',
+                  'Translations & original texts',
+                  LibraryDesign.tones[0],
+                  () => openPage(c, const ReaderScreen()),
+                ),
+                _Shortcut(
+                  Icons.forum_outlined,
+                  'Debate toolkit',
+                  'Claims & quick responses',
+                  LibraryDesign.tones[1],
+                  () => widget.switchTab(2),
+                ),
+                _Shortcut(
+                  Icons.bookmarks_outlined,
+                  'Personal research',
+                  'Bookmarks & notes',
+                  LibraryDesign.tones[3],
+                  () => widget.switchTab(3),
+                ),
+              ];
+              if (wide) {
+                return Row(
+                  children: [
+                    for (var i = 0; i < quick.length; i++) ...[
+                      if (i > 0) const SizedBox(width: 12),
+                      Expanded(child: quick[i]),
+                    ],
                   ],
-                ],
-              );
-            }
-            return Surface(
-              padding: EdgeInsets.zero,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  for (final item in quick)
-                    Expanded(
-                      child: InkWell(
-                        onTap: item.action,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 4,
-                            vertical: 12,
-                          ),
-                          child: Column(
-                            children: [
-                              Icon(
-                                item.icon,
-                                color: Theme.of(c).colorScheme.primary,
-                                size: 22,
-                              ),
-                              const SizedBox(height: 6),
-                              Text(
-                                item.title,
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
+                );
+              }
+              return Surface(
+                padding: EdgeInsets.zero,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final item in quick)
+                      Expanded(
+                        child: InkWell(
+                          onTap: item.action,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 4,
+                              vertical: 12,
+                            ),
+                            child: Column(
+                              children: [
+                                Icon(
+                                  item.icon,
+                                  color: Theme.of(c).colorScheme.primary,
+                                  size: 22,
                                 ),
-                              ),
-                            ],
+                                const SizedBox(height: 6),
+                                Text(
+                                  item.title,
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                ],
-              ),
-            );
-          },
-        ),
+                  ],
+                ),
+              );
+            },
+          ),
         const SizedBox(height: 28),
         LayoutBuilder(
           builder: (c, b) {
@@ -248,21 +257,8 @@ class _HomeScreenState extends State<HomeScreen> {
             );
           },
         ),
-        if (modules.isEmpty)
-          const EmptyState(
-            'No matching modules',
-            'Try another subject or search term.',
-          ),
-        if (query.trim().isNotEmpty) ...[
-          const SectionTitle('Matching research'),
-          ...entries.map(EntryTile.new),
-          ...pdfMatches,
-          if (entries.isEmpty && pdfMatches.isEmpty)
-            const EmptyState(
-              'No matching entries',
-              'Try a title, a passage, or a keyword.',
-            ),
-        ],
+        if (modules.isEmpty && entries.isEmpty && pdfMatches.isEmpty)
+          const EmptyState('No matches', 'Try another subject or search term.'),
       ],
     );
   }

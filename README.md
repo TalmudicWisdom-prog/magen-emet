@@ -4,13 +4,15 @@
 
 [Open Magen Emet on GitHub Pages](https://talmudicwisdom-prog.github.io/magen-emet/)
 
-Magen Emet is a free, offline-first research library and debate app built with Flutter for Android, iOS, and the web. The Phase 1 catalog has 15 modules, four demonstration studies, 13 early Christian writer profiles, 11 external witness profiles, and six scripture edition registrations.
+Magen Emet is a free, offline-first research library and debate app built with Flutter for Android, iOS, and the web. The Phase 2 catalog has 15 modules and 310 native studies, profiles and council dossiers. These records are under editorial review. See the [content inventory](docs/CONTENT_INVENTORY.md) for counts, methods, limitations and attribution.
 
-Start with **Home → Messianic Prophecies → Christian claims of messianic fulfillment → Reading Isaiah 7:14 in context**. Open a linked passage or word, bookmark the study, and add a note. Search for `Isa 7:14`, `אמת`, or `παρθενος`. The Debate tab presents short and academic responses from the local catalog.
+Open **Home → New Testament Contradictions → Genealogical contradictions**. The first comparison shows Jacob in Matthew 1:16 and Heli in Luke 3:23. Scroll through four differences and the two complete lists. Choose a text edition where available, open a chapter in place or expand the alternative readings. **Study & notes** opens the full record.
+
+Search for `Who was Joseph's father?`, `Isa 7:14`, `עלמה`, `παρθενος`, `Chrestians` or `Council of Nicea`. The Debate tab has local responses, supporting evidence and copy controls. A five-step first-run tutorial is optional and can be replayed in Settings.
 
 ## Read the six PDFs
 
-**Search → PDF resources** lists all six original PDFs. Open a record to read it, resume from the last page, search the contents, or bookmark and annotate the record. Use the page counter to jump to another page. The text view supports selection and larger system text. Check the page layout or original PDF before quoting.
+**Search → Sources** lists all six original PDFs. Open a record to read it, resume from the last page, search the contents, or bookmark and annotate the record. Use the page counter to jump to another page. Choose **Download Original PDF** for the source file. Individual studies also link directly to the source page. The text view supports selection and larger system text. Check the page layout or original PDF before quoting.
 
 | Resource | Primary location | Pages |
 | --- | --- | --- |
@@ -57,7 +59,7 @@ python3 tool/cache_web.py build/web --pages
 
 Review and commit the generated `site/`, `index.html`, `offline.js`, `sqlite3.wasm` and `.nojekyll` on `main`. Remove any obsolete generated files from `site/`. Test at the `/magen-emet/` path with an online launch and offline reload. GitHub serves committed files without running Flutter.
 
-The separate `gh-pages` branch also contains a standalone build. If Pages is configured for **gh-pages → /(root)**, publish the contents of `build/web/` directly at that branch's root, keeping `.nojekyll`. Check the active branch under **Settings → Pages** before releasing.
+When updating a previously opened site, load the app online and allow the replacement cache to install. Close all app tabs and reopen the same URL. Never clear site storage to upgrade. The separate `gh-pages` branch also contains a standalone build. If Pages is configured for **gh-pages → /(root)**, publish the contents of `build/web/` directly at that branch's root, keeping `.nojekyll`. Check the active branch under **Settings → Pages** before releasing.
 
 ## Project layout
 
@@ -88,12 +90,14 @@ tool/            Offline web release build and cache manifest generation
 
 ## Data and ownership
 
-The app stores research and personal data in one device-local SQLite database. Settings → Import and export accepts and saves JSON research bundles. Personal notes, reading history, collections, bookmarks, and settings stay out of editorial exports. Clearing browser site data or uninstalling the native app can erase personal work. Phase 1 has no personal backup or synchronization service.
+The app stores research and personal data in one device-local SQLite database. Settings → Import and export accepts and saves JSON research bundles. Personal notes, reading history, collections, bookmarks, and settings stay out of editorial exports. Clearing browser site data or uninstalling the native app can erase personal work. There is no personal backup or synchronization service.
 
 No signup, ads, paid features, analytics, or tracking are present. Complete scripture editions remain outside this release. The source registry distinguishes owner-confirmed PDF redistribution from editorial verification.
 
 ## Contributor documents
 
+- [Phase 2 navigation, migration and test results](docs/UX_TESTING.md)
+- [Native content and editorial gaps](docs/CONTENT_INVENTORY.md)
 - [Phase 1 delivery report and verification](docs/PHASE_1_REPORT.md)
 - [Product requirements](docs/PRODUCT_REQUIREMENTS.md)
 - [Architecture and dependency choices](docs/ARCHITECTURE.md)
@@ -104,4 +108,3 @@ No signup, ads, paid features, analytics, or tracking are present. Complete scri
 - [Licensing and attribution](docs/LICENSING.md)
 - [Roadmap and platform verification](docs/ROADMAP.md)
 - [Contributor instructions](AGENTS.md) and [changelog](CHANGELOG.md)
-

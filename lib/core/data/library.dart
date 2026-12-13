@@ -75,6 +75,9 @@ class Library extends ChangeNotifier {
 
   int importJson(String text) {
     final n = ContentImporter(db, fts).apply(text);
+    _verses = null;
+    _entityText = null;
+    _rank.clear();
     notifyListeners();
     return n;
   }
@@ -105,35 +108,97 @@ class Library extends ChangeNotifier {
         ? """(SELECT MIN(CAST(json_extract(x.fields,'\$."Sort year"') AS INTEGER)) FROM entry_refs r JOIN entities x ON r.entity=x.id WHERE r.entry=e.id) ASC NULLS LAST,"""
         : '';
     return entries(
-      'SELECT e.* FROM entries e JOIN categories c ON c.id=e.category WHERE c.module=? ${category == null ? '' : 'AND c.id=?'} ORDER BY ${ordered}e.title COLLATE NOCASE',
-      [m.id, ?category],
+      '''SELECT e.* FROM entries e WHERE e.id IN (
+        SELECT a.id FROM entries a JOIN categories c ON c.id=a.category WHERE c.module=? ${category == null ? '' : 'AND c.id=?'}
+        UNION SELECT a.entry FROM entry_categories a JOIN categories c ON c.id=a.category WHERE c.module=? ${category == null ? '' : 'AND c.id=?'}
+        ) ORDER BY $ordered
+        CASE WHEN e.id IN ('nt.001','nt.002','nt.003','nt.004') THEN 0
+        WHEN e.id='study.genealogy' THEN 1 WHEN e.kind='Directory profile' THEN 2 ELSE 3 END,
+        CASE WHEN e.id LIKE 'nt.%' OR e.id LIKE 'hebrew.%' OR e.id LIKE 'prophecy.%' THEN e.id ELSE e.title END COLLATE NOCASE''',
+      [m.id, ?category, m.id, ?category],
     );
   }
 
+  Set<String> get populated => db
+      .select(
+        'SELECT category FROM entries UNION SELECT category FROM entry_categories',
+      )
+      .map((r) => r['category'] as String)
+      .toSet();
+
+  // Keep selected scripture chapters separate from excerpt-only PDF witnesses.
+  List<ResearchEntity>? _verses;
+  List<ResearchEntity> get verses => _verses ??= db
+      .select(
+        "SELECT p.* FROM entities p JOIN entities_related l ON p.id=l.origin WHERE l.role='Text edition' AND p.kind='passage' ORDER BY p.title",
+      )
+      .map(ResearchEntity.new)
+      .toList();
+
+  List<ResearchEntity> chapter(ResearchEntity passage) =>
+      verses
+          .where(
+            (v) =>
+                v.fields['Book'] == passage.fields['Book'] &&
+                v.fields['Chapter'] == passage.fields['Chapter'] &&
+                v.fields['Edition'] == passage.fields['Edition'],
+          )
+          .toList()
+        ..sort(
+          (a, b) =>
+              int.parse(a.fields['Verse']!)
+                  .compareTo(int.parse(b.fields['Verse']!)),
+        );
+
+  final _rank = <String, List<String>>{};
   List<Entry> search(String text, {bool debate = false}) {
     final terms = termsFor(text);
-    final condition = debate
-        ? """ AND (json_extract(e.fields,'\$."Quick response"') IS NOT NULL OR json_extract(e.fields,'\$."Original claim"') IS NOT NULL OR EXISTS(SELECT 1 FROM entry_refs r JOIN entities x ON x.id=r.entity WHERE r.entry=e.id AND x.kind='claim'))"""
-        : '';
-    if (terms.isEmpty) {
-      return entries(
-        'SELECT e.* FROM entries e WHERE 1=1 $condition ORDER BY e.kind,e.title',
-      );
-    }
-    if (fts) {
-      final match = terms.map((t) => '"$t"*').join(debate ? ' OR ' : ' AND ');
-      return entries(
-        'SELECT e.* FROM search_fts s JOIN entries e ON e.id=s.entry WHERE search_fts MATCH ? $condition ORDER BY rank,e.title',
-        [match],
-      );
-    }
-    final keys = terms
-        .map((t) => 'instr(\' \' || s.body,?)>0')
-        .join(debate ? ' OR ' : ' AND ');
-    return entries(
-      'SELECT e.* FROM search_documents s JOIN entries e ON e.id=s.entry WHERE ($keys) $condition ORDER BY e.title',
-      terms.map((t) => ' $t').toList(),
+    if (terms.isEmpty) return entries('SELECT * FROM entries ORDER BY title');
+    // A verse number must match as a whole token, even on prefix-only builds.
+    bool number(String term) => int.tryParse(term) != null;
+    final match = fts
+        ? 'search_fts MATCH ?'
+        : terms.map((t) => "instr(' ' || s.body || ' ',?)>0").join(' AND ');
+    final args = fts
+        ? [terms.map((t) => number(t) ? '"$t"' : '"$t"*').join(' AND ')]
+        : [for (final t in terms) ' $t${number(t) ? ' ' : ''}'];
+    final rows = entries(
+      "SELECT e.* FROM ${fts ? 'search_fts' : 'search_documents'} s JOIN entries e ON e.id=s.entry WHERE $match ORDER BY ${fts ? 'rank,' : ''}e.title",
+      args,
     );
+    if (_rank.isEmpty) {
+      for (final r in db.select(
+        "SELECT entry,tag AS label FROM entry_tags UNION ALL SELECT r.entry,x.title FROM entry_refs r JOIN entities x ON x.id=r.entity WHERE x.kind IN ('word','passage','individual')",
+      )) {
+        (_rank[r['entry']] ??= []).add(normalize(r['label']));
+      }
+    }
+    final phrase = normalize(text), compact = terms.join(' ');
+    int score(Entry e) {
+      if (document(e.id) != null) return -100;
+      final headline = normalize(e.title);
+      final labels = _rank[e.id] ?? [];
+      final exact = labels.contains(phrase) || labels.contains(compact);
+      final coverage = terms
+          .where((t) => headline.split(' ').contains(t))
+          .length;
+      return (headline == phrase
+              ? 160
+              : headline.contains(phrase)
+              ? 95
+              : 0) +
+          (exact ? 70 : 0) +
+          30 * coverage ~/ terms.length +
+          (e.fields.containsKey('Quick response') ? 5 : 0);
+    }
+
+    final order = {for (var i = 0; i < rows.length; i++) rows[i].id: i};
+    final scores = {for (final e in rows) e.id: score(e)};
+    rows.sort((a, b) {
+      final diff = scores[b.id]! - scores[a.id]!;
+      return diff != 0 ? diff : order[a.id]!.compareTo(order[b.id]!);
+    });
+    return rows;
   }
 
   ResearchEntity entity(String id) => ResearchEntity(
@@ -147,16 +212,27 @@ class Library extends ChangeNotifier {
     'SELECT DISTINCT e.* FROM entries e JOIN entry_refs r ON e.id=r.entry WHERE r.entity=? ORDER BY e.title',
     [id],
   );
+  List<(Json, String)>? _entityText;
   List<Json> searchEntities(String query) {
     if (query.isEmpty) return [];
-    return db
-        .select('SELECT id,title,kind,fields FROM entities ORDER BY title')
-        .where((r) {
-          final fields = jsonDecode(r['fields']) as Map;
-          return normalize([r['title'], ...fields.values].join(' '))
-              .contains(query);
-        })
-        .toList();
+    final index = _entityText ??= [
+      for (final r in db.select(
+        'SELECT id,title,kind,source,fields FROM entities ORDER BY title',
+      ))
+        (
+          r,
+          normalize(
+            [r['title'], ...(jsonDecode(r['fields']) as Map).values].join(' '),
+          ),
+        ),
+    ];
+    final needle = RegExp(
+      '(?:^| )${RegExp.escape(query)}${RegExp(r'\d$').hasMatch(query) ? r'(?!\d)' : ''}',
+    );
+    return [
+      for (final r in index)
+        if (needle.hasMatch(r.$2)) r.$1,
+    ];
   }
 
   String? periodFor(String id) {

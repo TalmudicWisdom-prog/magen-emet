@@ -25,4 +25,6 @@ Assign each structured reference one of six roles.
 4. Check that classifications, citations and counterarguments have direct support. Record missing evidence explicitly. Avoid invented dates, quotations, bibliographic details and statements of consensus.
 5. Verify the precise edition and license for each redistributed item before release. Record outstanding permissions in the source registry.
 
-The starter studies illustrate structure. All are drafts pending verification. Directory entries are research placeholders. Broad century placements serve provisional directory ordering only. They represent approximate periods of activity and do not establish lifetimes or dates of composition.
+The Phase 2 entries are under review. The original source PDFs retain their compilers’ conclusions. Disputed ordinarily describes the interpretation at issue. Treat each Mythicism source argument as a paraphrase. Historical profiles identify a primary locator with a separate critical assessment. Broad century placements serve provisional directory ordering only. They do not establish lifetimes or dates of composition.
+
+Preserve both references even where Christian and Jewish numbering differs. A lexical alternative, a source-language variant and a later application answer different questions. Distinguish a repeated literary pattern from a forward-looking oracle. When aligning genealogies retain independent branches and identify the translation used for names.

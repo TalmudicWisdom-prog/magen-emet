@@ -3,46 +3,84 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/scope.dart';
 import '../../core/design/components.dart';
 import '../../core/design/theme.dart';
-import '../research/entry_screen.dart';
+import '../evidence/evidence_card.dart';
 
 class DebateScreen extends StatefulWidget {
   const DebateScreen({
     super.key,
     this.nested = false,
+    this.guided = false,
     this.initial = 'Quick responses',
   });
-  final bool nested;
+  final bool nested, guided;
   final String initial;
   @override
   State<DebateScreen> createState() => _DebateScreenState();
 }
 
 class _DebateScreenState extends State<DebateScreen> {
-  String query = '';
+  late String query = widget.guided ? 'Matthew 1:16' : '';
+  late final ctrl = TextEditingController(text: query);
+  @override
+  void dispose() {
+    ctrl.dispose();
+    super.dispose();
+  }
+
   late String mode = widget.initial == 'Academic responses'
       ? 'Academic response'
       : 'Quick response';
   @override
   Widget build(BuildContext c) {
-    final lib = LibraryScope.of(c), results = lib.search(query, debate: true);
+    final lib = LibraryScope.of(c);
+    final recent = lib.recent
+        .where((e) => lib.document(e.id) == null)
+        .take(4)
+        .toList();
+    final results = query.trim().isNotEmpty
+        ? lib
+              .search(query, debate: true)
+              .where((e) => lib.document(e.id) == null)
+              .toList()
+        : [
+            ...recent,
+            for (final id in [
+              'nt.001',
+              'study.isaiah',
+              'nt.050',
+              'study.josephus',
+            ])
+              if (!recent.any((e) => e.id == id)) lib.entry(id),
+          ];
     final sizes = readingSizes.keys.toList();
     final size = sizes.indexOf(lib.pref('scale', '1.0'));
     return PageBody(
       narrow: true,
       storageKey: 'debate',
+      lazy: true,
       children: [
         if (widget.nested) const BackLink(),
-        const PageHeading(
-          'Debate Toolkit',
-          description:
-              'Find a claim and bring its response and references into view.',
-          overline: 'RESEARCH TOOLS',
-        ),
+        if (!widget.guided)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Text('Debate Toolkit', style: serif(c, 28)),
+          ),
         TextField(
-          decoration: const InputDecoration(
-            prefixIcon: Icon(Icons.search),
+          controller: ctrl,
+          decoration: InputDecoration(
+            prefixIcon: const Icon(Icons.search),
             labelText: 'Search claims',
-            hintText: 'What does Isaiah 7:14 say?',
+            hintText: 'Who was Joseph’s father?',
+            suffixIcon: query.isEmpty
+                ? null
+                : IconButton(
+                    tooltip: 'Clear search',
+                    icon: const Icon(Icons.close),
+                    onPressed: () {
+                      ctrl.clear();
+                      setState(() => query = '');
+                    },
+                  ),
           ),
           onChanged: (q) => setState(() => query = q),
         ),
@@ -73,65 +111,17 @@ class _DebateScreenState extends State<DebateScreen> {
             ),
           ],
         ),
-        const SectionTitle('Claim responses'),
+        if (recent.isNotEmpty && query.isEmpty)
+          const SectionTitle('Recent research first')
+        else
+          const SizedBox(height: 10),
         for (final e in results)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: Surface(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(e.kind.toUpperCase(), style: label(c)),
-                  const SizedBox(height: 7),
-                  Text(
-                    e.fields['Original claim'] ?? e.title,
-                    style: serif(c, 22),
-                  ),
-                  const SizedBox(height: 12),
-                  fieldText(e.fields[mode] ?? e.summary),
-                  if (citationText(lib.refs(e.id)) case final text
-                      when text.isNotEmpty)
-                    Tooltip(
-                      message: 'Copy citations and references',
-                      child: TextButton.icon(
-                        onPressed: () => copyText(c, text, 'References'),
-                        icon: const Icon(Icons.format_quote, size: 18),
-                        label: Text(text.replaceAll('\n', ' · ')),
-                      ),
-                    ),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 6,
-                    children: [
-                      TextButton.icon(
-                        onPressed: () => openEntry(c, e),
-                        icon: const Icon(Icons.arrow_forward, size: 17),
-                        label: const Text('Full entry'),
-                      ),
-                      IconButton(
-                        tooltip: 'Copy response',
-                        onPressed: () => copyText(
-                          c,
-                          e.fields[mode] ?? e.summary,
-                          'Response',
-                        ),
-                        icon: const Icon(Icons.content_copy_outlined, size: 19),
-                      ),
-                      IconButton(
-                        tooltip: 'Toggle bookmark',
-                        onPressed: () => lib.toggle(e.id),
-                        icon: Icon(
-                          lib.marked(e.id)
-                              ? Icons.bookmark
-                              : Icons.bookmark_border,
-                          size: 20,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
+          EvidenceCard(
+            e,
+            key: ValueKey(e.id),
+            debate: true,
+            academic: mode == 'Academic response',
+            guided: widget.guided,
           ),
         if (results.isEmpty)
           const EmptyState(

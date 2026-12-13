@@ -14,22 +14,52 @@ class ReaderScreen extends StatefulWidget {
 }
 
 class _ReaderScreenState extends State<ReaderScreen> {
-  String? edition;
+  String? edition, chapter;
   @override
   Widget build(BuildContext c) {
-    final lib = LibraryScope.of(c), editions = lib.translations;
-    final selected =
+    final lib = LibraryScope.of(c);
+    final original = lib.pref('original', 'Show') == 'Show';
+    final editions = lib.translations
+        .where(
+          (t) => lib
+              .readerPassages(t['id'])
+              .any(
+                (r) =>
+                    original ||
+                    jsonDecode(r['fields'])['English translation'] != null,
+              ),
+        )
+        .toList();
+    final preferred =
         edition ??
         (widget.original
-            ? 'edition.masoretic'
-            : lib.pref('translation', 'edition.jps'));
-    final rows = lib.readerPassages(selected);
+            ? 'edition.grctr'
+            : lib.pref('translation', 'edition.eng-web'));
+    final selected = editions.any((t) => t['id'] == preferred)
+        ? preferred
+        : 'edition.eng-web';
+    final rows = lib
+        .readerPassages(selected)
+        .where(
+          (r) =>
+              original ||
+              jsonDecode(r['fields'])['English translation'] != null,
+        );
+    String group(Map row) {
+      final f = jsonDecode(row['fields']);
+      return '${f['Book']} ${f['Chapter']}';
+    }
+
+    final chapters = rows.map(group).toSet();
+    final current = chapters.contains(chapter) ? chapter : chapters.firstOrNull;
     return PageBody(
       narrow: true,
+      lazy: true,
       children: [
         const BackLink(),
         const PageHeading('Scripture reader', overline: 'SCRIPTURE LIBRARY'),
         DropdownButtonFormField<String>(
+          key: ValueKey(selected),
           initialValue: selected,
           isExpanded: true,
           decoration: const InputDecoration(labelText: 'Text edition'),
@@ -43,12 +73,19 @@ class _ReaderScreenState extends State<ReaderScreen> {
           onChanged: (v) => setState(() => edition = v),
         ),
         const SizedBox(height: 16),
-        if (rows.isEmpty)
-          const EmptyState(
-            'No passages imported',
-            'This edition is registered for future import. Its text and redistribution terms must be verified before inclusion.',
+        if (current != null)
+          DropdownButtonFormField<String>(
+            key: ValueKey('chapter-$selected-$current'),
+            initialValue: current,
+            isExpanded: true,
+            decoration: const InputDecoration(labelText: 'Chapter'),
+            items: [
+              for (final book in chapters)
+                DropdownMenuItem(value: book, child: Text(book)),
+            ],
+            onChanged: (v) => setState(() => chapter = v),
           ),
-        for (final row in rows) ...[
+        for (final row in rows.where((r) => group(r) == current)) ...[
           SectionTitle(row['title']),
           for (final f in Map<String, String>.from(
             jsonDecode(row['fields']),

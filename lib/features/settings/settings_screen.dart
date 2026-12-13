@@ -12,7 +12,8 @@ import '../../core/design/theme.dart';
 import '../research/entry_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
-  const SettingsScreen({super.key});
+  const SettingsScreen({super.key, required this.replay});
+  final VoidCallback replay;
   @override
   Widget build(BuildContext c) {
     final lib = LibraryScope.of(c);
@@ -30,7 +31,11 @@ class SettingsScreen extends StatelessWidget {
         decoration: InputDecoration(labelText: title),
         items: [
           for (final pair in options.entries)
-            DropdownMenuItem(value: pair.key, child: Text(pair.value)),
+            DropdownMenuItem(
+              value: pair.key,
+              enabled: !pair.value.endsWith('(catalog only)'),
+              child: Text(pair.value, overflow: TextOverflow.ellipsis),
+            ),
         ],
         onChanged: (v) {
           if (v != null) lib.setPref(key, v);
@@ -42,6 +47,11 @@ class SettingsScreen extends StatelessWidget {
       storageKey: 'settings',
       children: [
         const PageHeading('Settings', overline: 'WORKSPACE PREFERENCES'),
+        ListTile(
+          leading: const Icon(Icons.school_outlined),
+          title: const Text('Replay tutorial'),
+          onTap: replay,
+        ),
         const SectionTitle('Appearance'),
         select('Theme', 'theme', 'System', {
           'System': 'System theme',
@@ -50,9 +60,17 @@ class SettingsScreen extends StatelessWidget {
         }),
         select('Text size', 'scale', '1.0', readingSizes),
         const SectionTitle('Scripture reader'),
-        select('Default scripture translation', 'translation', 'edition.jps', {
-          for (final t in lib.translations) t['id']: t['title'],
-        }),
+        select(
+          'Default scripture translation',
+          'translation',
+          'edition.eng-web',
+          {
+            for (final t in lib.translations)
+              t['id']: lib.readerPassages(t['id']).isEmpty
+                  ? '${t['title']} (catalog only)'
+                  : t['title'],
+          },
+        ),
         select('Original-language text', 'original', 'Show', {
           'Show': 'Show original-language text',
           'Hide': 'Hide original-language text',
@@ -94,7 +112,7 @@ class SettingsScreen extends StatelessWidget {
         const SectionTitle('About Magen Emet'),
         const Surface(
           child: Text(
-            'מגן אמת · Shield of Truth\nJewish Scriptural Defense & Historical Research\nVersion 0.1.0 (1) · Phase 1\nFree to use. Research assessments and editorial review are recorded separately.',
+            'מגן אמת · Shield of Truth\nJewish Scriptural Defense & Historical Research\nVersion 0.2.0 (2) · Phase 2\nFree to use. Research assessments and editorial review are recorded separately.',
           ),
         ),
       ],
@@ -262,7 +280,7 @@ class SourcesScreen extends StatelessWidget {
           onPressed: () => showLicensePage(
             context: c,
             applicationName: 'Magen Emet',
-            applicationVersion: '0.1.0',
+            applicationVersion: '0.2.0',
           ),
           child: const Text('View license notices'),
         ),

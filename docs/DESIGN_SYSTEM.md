@@ -14,7 +14,7 @@ The visual language is a quiet academic reading room. Navy establishes hierarchy
 | Edge #DEDDD4 | Light section boundaries |
 | 14 logical pixels | Standard surface corner radius |
 | 16 logical pixels | Base spacing and compact horizontal inset |
-| 820 / 1240 logical pixels | Reading and directory width limits |
+| 820–880 / 1240 logical pixels | Reading and directory width limits |
 
 Home adapts from one to three columns according to available width. List mode offers a single-column alternative. The persistent bottom bar centers on larger displays. SafeArea protects the main screen and DisplayFeatureSubScreen avoids rendering across a hinge. A single unobstructed pane is used on a foldable device.
 
@@ -25,3 +25,11 @@ Noto Serif Display sets headings. Noto Sans provides body text and supports Gree
 The system text scaler is composed with the reader’s selected size, from 90% to 150%. Light, dark and system settings are persisted. Semantic headers, accessible action names, normal Material hit regions and keyboard-focusable controls support assistive technologies. Visible labels convey status independently of color. The first interface locale is English. Common labels use a localization delegate, and additional feature strings require extraction before translating the interface.
 
 Verify changes at phone and tablet widths, with larger type and both color schemes. Check real-device TalkBack and VoiceOver behavior, very high operating-system scale factors, and hinge configurations during mobile validation.
+
+## Evidence and interaction
+
+Start with concise evidence and the title. Highlight exact words in bold on translucent gold and keep the wording readable without color. Paired passages use equal columns with at least 585 logical pixels of content width at standard scale. The threshold increases with type size. Smaller widths stack labeled passages. A selected category replaces the chip list. All categories or system Back restores the directory position.
+
+Use inline expansions for argument, alternative readings, sources and cross-links. Study & notes holds personal writing, collections and record details. Keep the compact response and actions above the quoted panels during a live debate. Source links expose page numbers and an explicit original download.
+
+The tutorial uses a scrollable tip region, spoken progress and a gold outline around the active control. It has no countdown. Preserve the ability to leave with Skip tutorial or a bottom tab. Check the semantic tree whenever adding a navigator so its route barrier cannot hide the instructions.

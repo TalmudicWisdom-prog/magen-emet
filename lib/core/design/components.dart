@@ -69,10 +69,12 @@ class PageBody extends StatelessWidget {
     super.key,
     required this.children,
     this.narrow = false,
+    this.lazy = false,
     this.storageKey,
   });
   final List<Widget> children;
   final bool narrow;
+  final bool lazy;
   final String? storageKey;
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -84,28 +86,42 @@ class PageBody extends StatelessWidget {
           : 16.0;
       return Material(
         color: Theme.of(c).scaffoldBackgroundColor,
-        child: ListView(
-          key: storageKey == null ? null : PageStorageKey(storageKey),
-          padding: EdgeInsets.fromLTRB(
-            inset,
-            b.maxWidth >= 600 ? 24 : 16,
-            inset,
-            40,
-          ),
-          children: [
-            Center(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: narrow ? 820 : LibraryDesign.maxWidth,
+        child: lazy
+            ? ListView.builder(
+                key: storageKey == null ? null : PageStorageKey(storageKey),
+                padding: EdgeInsets.fromLTRB(inset, 12, inset, 40),
+                itemCount: children.length,
+                itemBuilder: (_, i) => Center(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: narrow ? 880 : LibraryDesign.maxWidth,
+                    ),
+                    child: SizedBox(width: double.infinity, child: children[i]),
+                  ),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: children,
+              )
+            : ListView(
+                key: storageKey == null ? null : PageStorageKey(storageKey),
+                padding: EdgeInsets.fromLTRB(
+                  inset,
+                  b.maxWidth >= 600 ? 24 : 16,
+                  inset,
+                  40,
                 ),
+                children: [
+                  Center(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: narrow ? 820 : LibraryDesign.maxWidth,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: children,
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ),
-          ],
-        ),
       );
     },
   );

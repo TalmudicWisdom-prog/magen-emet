@@ -13,7 +13,20 @@ The objective is free redistribution and modification under the applicable licen
 
 ## Research registry
 
-[The starter package](../assets/content/starter.json) names the proposed sources, including Mythicism and the searchable PDF, Sefaria, Klein’s dictionary, Lexham, Berean datasets, SBLGNT, the Masoretic Text, JPS 1917, the Septuagint, traditional Jewish commentary and academic publications. Proposed datasets require individual rights and editorial review. The six edition records provide selector metadata. The demonstration package contains original exercises, individual words, factual identifiers and reference locators. The separately supplied PDFs are listed below. Complete scripture datasets remain outside the package.
+[The starter package](../assets/content/starter.json) names the proposed sources, including Mythicism and the searchable PDF, Sefaria, Klein’s dictionary, Lexham, Berean datasets, SBLGNT, the Masoretic Text, JPS 1917, the Septuagint, traditional Jewish commentary and academic publications. Proposed datasets require individual rights and editorial review. Six edition records remain registrations. Four more identify the chapter texts used in this release. The separately supplied PDFs are listed below. Complete scripture datasets remain outside the package.
+
+## Selected scripture texts
+
+The eBible.org rights pages consulted for this delivery identify the following digital editions as public domain. The KJV notice retains UK printing and import restrictions. Review the territorial conditions for any further distribution. World English Bible is a name for the unchanged edition. Text extraction removes HTML navigation, section furniture and footnote markers. No new translation is attributed to an edition.
+
+| Edition and rights page | Scope |
+| --- | --- |
+| [KJV 1769](https://ebible.org/kjv/copyright.htm) | Matthew 1 and Luke 3 |
+| [World English Bible Classic](https://ebible.org/eng-web/copyright.htm) | Matthew 1, Luke 3, Isaiah 7 and an excerpt at Psalm 119:160 |
+| [Greek Textus Receptus](https://ebible.org/grctr/copyright.htm) | Matthew 1 and Luke 3 |
+| [Brenton Septuagint](https://ebible.org/grcbrent/copyright.htm) | Isaiah 7 |
+
+Guide quotations keep their document attribution. A JPS 1917 label in a comparison refers to the guide’s identification of its excerpt. KJV passages on the first four NT pairs were also matched to the digital edition. Other NT pairs retain the generic guide label. Greek text uses the editions above, with no SBLGNT material added.
 
 ## Supplied PDF editions
 

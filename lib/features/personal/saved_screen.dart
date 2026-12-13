@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/scope.dart';
+import '../../app/tutorial.dart';
 import '../../core/design/components.dart';
 import '../../core/design/dialogs.dart';
 import '../research/entry_screen.dart';
@@ -19,9 +20,10 @@ class SavedScreen extends StatefulWidget {
     super.key,
     this.initial = 'Bookmarks',
     this.nested = false,
+    this.guided = false,
   });
   final String initial;
-  final bool nested;
+  final bool nested, guided;
   @override
   State<SavedScreen> createState() => _SavedScreenState();
 }
@@ -53,10 +55,13 @@ class _SavedScreenState extends State<SavedScreen> {
           spacing: 8,
           children: [
             for (final view in personalViews)
-              ChoiceChip(
-                label: Text(view),
-                selected: view == filter,
-                onSelected: (_) => setState(() => filter = view),
+              TourTarget(
+                active: widget.guided && view == 'Bookmarks',
+                ChoiceChip(
+                  label: Text(view),
+                  selected: view == filter,
+                  onSelected: (_) => setState(() => filter = view),
+                ),
               ),
           ],
         ),

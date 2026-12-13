@@ -11,6 +11,7 @@ The authoritative DDL is in [schema.dart](../lib/core/data/schema.dart). One SQL
 | content_versions | Package ID, installed integer version and canonical JSON snapshot |
 | sources | Stable ID, owning package, title, attribution, license text, rights status, verification and optional URL |
 | entries | Stable ID, owner, category, title, summary, kind, source, evidence classification, editorial review status, updated date and optional fields |
+| entry_categories | Additional category memberships with a unique entry/category pair and an index for category lookup |
 | entities | Stable ID, owner, kind, display title, source and kind-specific validated fields |
 | entry_refs | Composite key of entry, entity and evidentiary role |
 | entities_related | Directed entity pair and relationship label, such as an attributed author or text edition |
@@ -19,9 +20,11 @@ The authoritative DDL is in [schema.dart](../lib/core/data/schema.dart). One SQL
 | search_documents | One normalized search document per entry |
 | search_fts | Optional FTS5 virtual table containing the entry ID and indexed text |
 
-The shared entity model represents claims, passages, translations, words, individuals, events, manuscripts, writings, publications, citations, evidence assessments and counterarguments. Each kind has a separate allowed field list in [models.dart](../lib/core/data/models.dart). Research content can evolve without a separate table and migration for each editorial field. Foreign keys and join tables handle record identity, reuse, and relationships. The importer validates the optional JSON fields before storing them.
+The shared entity model represents claims, passages, genealogy segments (lineage), translations, words, individuals, events, manuscripts, writings, publications, citations, evidence assessments and counterarguments. Each kind has a separate allowed field list in [models.dart](../lib/core/data/models.dart). Research content can evolve without a separate table and migration for each editorial field. Foreign keys and join tables handle record identity, reuse, and relationships. The importer validates the optional JSON fields before storing them.
 
 A passage can be referenced by several studies. A passage with a **Text edition** link to a translation appears in that edition’s reader. A word may link to its occurrences, a citation to a publication, and a writing to its author. The two messianic collections have distinct category IDs. Interpretations, evidence, and fulfillment assessments can be recorded separately.
+
+The six ordered genealogy segments group the two lists without aligning unrelated names. Passage fields can identify a panel, a short focus phrase and an edition. A guide excerpt and a separately sourced chapter verse retain distinct identifiers even at the same reference.
 
 ## Personal data
 
@@ -33,6 +36,6 @@ A passage can be referenced by several studies. A passage with a **Text edition*
 
 ## Upgrades and recovery
 
-The database uses SQLite `user_version`. Version 1 establishes the catalog and personal schema. Version 2 adds the search documents and the category index. Startup probes FTS5 and rebuilds search data when coverage changes. A newer, unsupported database version stops opening with a recovery message.
+The database uses SQLite `user_version`. Version 1 establishes the catalog and personal schema. Version 2 adds the search documents and the category index. Version 3 adds entry_categories and its reverse index without replacing any existing table. Browsing takes the union of primary and additional categories with stable entry IDs. The v3 starter import refreshes category memberships and the local search index. Startup probes FTS5 and rebuilds search data when coverage changes. A newer, unsupported database version stops opening with a recovery message.
 
-Add future migrations in version order and increment the schema version in the same transaction. Exercise both a fresh install and an upgrade with existing personal records. Keep package versions independent from schema versions. Imports run under `BEGIN IMMEDIATE`, defer foreign key checks to commit, and roll back the entire bundle on failure. Immutable IDs and in-place updates preserve personal links. The package snapshot supports export and duplicate checking. Phase 1 retains the latest installed snapshot for each package.
+Add future migrations in version order and increment the schema version in the same transaction. Exercise both a fresh install and an upgrade with existing personal records. Keep package versions independent from schema versions. Imports run under `BEGIN IMMEDIATE`, defer foreign key checks to commit, and roll back the entire bundle on failure. Immutable IDs and in-place updates preserve personal links. The package snapshot supports export and duplicate checking. The database retains the latest installed snapshot for each package.

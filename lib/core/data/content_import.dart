@@ -240,6 +240,7 @@ class ContentImporter {
       'refs',
       'tags',
       'related',
+      'also',
     ]);
     final date = _str(r, 'updated');
     if (!RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(date) ||
@@ -264,6 +265,15 @@ class ContentImporter {
       'fields': jsonEncode(_fields(r, entryFields)),
     });
     final id = r['id'];
+    db.execute('DELETE FROM entry_categories WHERE entry=?', [id]);
+    if (r.containsKey('also')) {
+      for (final other in _list(r, 'also')) {
+        if (other is! String || other == r['category']) {
+          _bad('Invalid additional category.');
+        }
+        db.execute('INSERT INTO entry_categories VALUES (?,?)', [id, other]);
+      }
+    }
     db.execute('DELETE FROM entry_refs WHERE entry=?', [id]);
     db.execute('DELETE FROM entry_tags WHERE entry=?', [id]);
     db.execute('DELETE FROM related_entries WHERE origin=?', [id]);

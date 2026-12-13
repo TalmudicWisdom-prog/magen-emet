@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 · Phase 2 · research package 3
+
+- Added 248 native entries. Reworked four studies at their existing IDs, 24 profiles and 34 councils. Retained all six document records.
+- Added paired scripture displays, full genealogy sequences, selected chapter texts, language panels, source links, alternative readings and fulfillment assessments.
+- Reworked category browsing, search ranking, subject filters, live debate, copying, sharing and original PDF downloads.
+- Added a skippable five-step tour, replay in Settings and local persistence.
+- Migrated SQLite to schema 3 with cross-listed categories. Preserved prior personal tables, identifiers and PDF positions.
+- Rebuilt the Pages site and offline cache. Published the editorial inventory and upgrade test protocol.
+
 ## Research package 2 · PDF resources
 
 - Added six original PDFs and 198 pages of searchable, zoomable offline reading with last-page restoration.

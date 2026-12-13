@@ -26,7 +26,9 @@ Future<void> startLibrary() async {
   try {
     final db = await openLibraryDatabase();
     try {
-      runApp(MagenApp(await Library.load(db)));
+      final library = await Library.load(db);
+      await flushLibrary();
+      runApp(MagenApp(library));
     } catch (_) {
       db.close();
       rethrow;

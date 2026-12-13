@@ -13,7 +13,6 @@ Preserve free access, offline operation, privacy, and local ownership. Keep rese
 
 ## Editorial work
 
-Separate primary evidence, religious interpretation, and editorial inference. Cite an identifiable work and locator for each quotation. Mark uncertainty explicitly. Keep the traditional Jewish messianic requirements collection distinct from Christian claims. Record the edition and permission evidence for third-party text before distributing it. The small starter catalog is for demonstrating the software.
+Separate primary evidence, religious interpretation, and editorial inference. Cite an identifiable work and locator for each quotation. Mark uncertainty explicitly. Keep the traditional Jewish messianic requirements collection distinct from Christian claims. Record the edition and permission evidence for third-party text before distributing it. Use the native records in the starter catalog and the immutable v2 upgrade fixture in test/fixtures. Run the page concordance check and update docs/CONTENT_INVENTORY.md after changing research. Keep the original guide numbers and preserve the distinction between a source argument and an editorial conclusion. Exercise the two-tap genealogy path, tutorial, and offline PDF download before publishing.
 
 See [content guidelines](docs/CONTENT_GUIDELINES.md) and [licensing](docs/LICENSING.md).
-

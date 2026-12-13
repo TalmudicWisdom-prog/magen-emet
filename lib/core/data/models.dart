@@ -69,6 +69,16 @@ const evidenceRoles = [
   'Editorial conclusions',
 ];
 const entryFields = [
+  'Issue',
+  'Textual evidence',
+  'Participants',
+  'Decisions and decrees',
+  'Consequences',
+  'Effects on Jewish communities',
+  'Academic references',
+  'Source argument',
+  'Reading context',
+  'Textual question',
   'Original claim',
   'Primary source',
   'Original-language text',
@@ -86,8 +96,12 @@ const entryFields = [
 ];
 // Subtype fields are optional strings. Links reference other typed entities by ID.
 const entityFields = <String, List<String>>{
+  'lineage': ['Matthew', 'Luke'],
   'claim': ['Claim', 'Interpretation'],
   'passage': [
+    'Panel',
+    'Focus',
+    'Edition',
     'Book',
     'Chapter',
     'Verse',
@@ -181,7 +195,10 @@ class ResearchEntity {
   final String id, kind, title, source;
   final Map<String, String> fields;
   String get citationText {
-    final parts = <String>{fields['Bibliographic reference'] ?? title};
+    final parts = <String>{
+      fields['Bibliographic reference'] ?? title,
+      ?fields['Edition'],
+    };
     for (final key in [
       'Author',
       'Year',

@@ -1,6 +1,6 @@
 import 'package:sqlite3/common.dart';
 
-const schemaVersion = 2;
+const schemaVersion = 3;
 
 void transaction(CommonDatabase db, void Function() body) {
   db.execute('BEGIN IMMEDIATE');
@@ -23,9 +23,19 @@ void migrate(CommonDatabase db) {
     }
     if (version < 1) db.execute(baseSchema);
     if (version < 2) db.execute(searchSchema);
+    if (version < 3) db.execute(crossListingSchema);
     db.userVersion = schemaVersion;
   });
 }
+
+const crossListingSchema = '''
+CREATE TABLE entry_categories (
+  entry TEXT REFERENCES entries(id),
+  category TEXT REFERENCES categories(id),
+  PRIMARY KEY(entry, category)
+);
+CREATE INDEX category_entries ON entry_categories(category, entry);
+''';
 
 const baseSchema = '''
 CREATE TABLE modules (id TEXT PRIMARY KEY, title TEXT NOT NULL);

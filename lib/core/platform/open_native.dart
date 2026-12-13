@@ -6,3 +6,6 @@ Future<Database> openLibraryDatabase() async {
   await folder.create(recursive: true);
   return sqlite3.open('${folder.path}/magen-emet.sqlite');
 }
+
+// Native SQLite commits directly to the database file.
+Future<void> flushLibrary() async {}

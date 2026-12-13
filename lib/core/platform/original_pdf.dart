@@ -3,7 +3,11 @@ import 'package:flutter/services.dart';
 
 import '../data/documents.dart';
 
-Future<void> openOriginal(LibraryDocument doc, int page) async {
+Future<void> openOriginal(
+  LibraryDocument doc,
+  int page, {
+  bool download = false,
+}) async {
   final data = await rootBundle.load(doc.asset);
   await FilePicker.saveFile(
     fileName: doc.file,

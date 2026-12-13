@@ -66,8 +66,16 @@ To update a package, include its complete snapshot with the same IDs and a large
 
 An identical version and payload is idempotent. Object key order is ignored. Array order remains significant. A duplicate ID, an older update, conflicting same-version content or an invalid reference rejects the whole transaction. A bundle may use forward references between packages. Validation and index rebuild happen together. The current importer holds the snapshot in memory and targets small reviewed packages.
 
+## Native presentation
+
+The optional entry array `also` holds additional category IDs. The primary `category` stays mandatory. Use distinct IDs and omit the primary category from that array. A replacement snapshot rebuilds these links without duplicating personal data.
+
+For a comparison, reference two passage entities. Each supplies Book, Chapter, Verse, Edition, a quoted English translation or original-language text, and Panel A or B. A Focus string must occur in the quotation to be highlighted. Omit Focus where a difference cannot be reduced to a word. Keep cross-edition numbering intact. Link complete reader verses to translation entities using Text edition. Only full chapters shipped with this release are identified by the verse ID prefix.
+
+A lineage entity has Matthew and/or Luke fields with a numbered segment title. Separate branches remain separate strings. Preserve the direction note. For historical records use Participants, Decisions and decrees, Consequences, Source argument, Academic references and other keys defined in models.dart. See [the inventory](CONTENT_INVENTORY.md) for evidence checks.
+
 ## PDF release assets
 
-The bundled magen.starter version 2 preserves previous IDs. The six document entries use document.<id> and the timeline uses event and citation entities. Their records travel with the research JSON. Binary files, the page index and local reading positions stay outside that exchange.
+The bundled magen.starter version 3 preserves previous IDs. The six document entries use document.<id> and the timeline uses event and citation entities. Their records travel with the research JSON. Binary files, the page index and local reading positions stay outside that exchange.
 
 To change a document edition, first check its redistribution terms. Place the approved file in assets/papers, review its SHA-256 digest, page count, locations, links and section titles in assets/content/documents.json, and update the corresponding source, publication and entry. Maintain the stable IDs and bump the package version. Run `python3 tool/prepare_documents.py` with PyMuPDF and WebP-enabled Pillow to rebuild the page images and text. Review the extracted order, page links, and visual layout against the original. Remove obsolete images from the generated directories when replacing a shorter edition. Prebuilt reading assets are checked in, so ordinary Flutter builds need neither PDF conversion tool.

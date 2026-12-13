@@ -9,6 +9,9 @@ import '../features/debate/debate_screen.dart';
 import '../features/personal/saved_screen.dart';
 import '../features/settings/settings_screen.dart';
 import 'scope.dart';
+import 'tutorial.dart';
+import '../core/platform/open_database.dart';
+import '../features/library/module_screen.dart';
 import 'strings.dart';
 
 class MagenApp extends StatelessWidget {
@@ -95,12 +98,38 @@ class _ShellState extends State<_Shell> {
     tab = 0;
   }
 
+  int? step;
+  Future<void> tour(int next) async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    final end = next < 0 || next >= tips.length;
+    if (end) {
+      LibraryScope.of(context)
+          .setPref('tutorial', next < 0 ? 'skipped' : 'completed');
+      try {
+        await flushLibrary();
+      } catch (_) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text(
+                'Could not save your tour preference. Check available storage.',
+              ),
+            ),
+          );
+        }
+      }
+      if (!mounted) return;
+    }
+    setState(() => step = end ? null : next);
+  }
+
   bool initialized = false;
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (!initialized) {
       initialized = true;
+      if (LibraryScope.of(context).pref('tutorial', '').isEmpty) step = 0;
       tab = (int.tryParse(LibraryScope.of(context).pref('tab', '0')) ?? 0)
           .clamp(0, 4);
     }
@@ -108,6 +137,7 @@ class _ShellState extends State<_Shell> {
 
   void select(int i) {
     FocusManager.instance.primaryFocus?.unfocus();
+    if (step != null) tour(-1);
     if (tab == i) {
       keys[i].currentState?.popUntil((r) => r.isFirst);
       return;
@@ -124,32 +154,60 @@ class _ShellState extends State<_Shell> {
       const SearchScreen(),
       const DebateScreen(),
       const SavedScreen(),
-      const SettingsScreen(),
+      SettingsScreen(replay: () => tour(0)),
     ];
+    final viewing = step;
+    final selected = viewing == null ? tab : [0, 0, 1, 2, 3][viewing];
     return DisplayFeatureSubScreen(
       child: Scaffold(
         body: SafeArea(
           bottom: false,
           child: Column(
             children: [
-              _Masthead(onHome: () => select(0), onSettings: () => select(4)),
+              if (viewing != null)
+                TourBar(viewing, tour)
+              else
+                _Masthead(onHome: () => select(0), onSettings: () => select(4)),
               Expanded(
-                child: IndexedStack(
-                  index: tab,
-                  children: [
-                    for (var i = 0; i < 5; i++)
-                      NavigatorPopHandler<Object?>(
-                        enabled: tab == i,
-                        onPopWithResult: (_) {
-                          if (tab == i) keys[i].currentState?.maybePop();
-                        },
-                        child: Navigator(
-                          key: keys[i],
-                          onGenerateRoute: (_) =>
-                              MaterialPageRoute<void>(builder: (_) => pages[i]),
+                child: Semantics(
+                  container: true,
+                  explicitChildNodes: true,
+                  child: IndexedStack(
+                    index: viewing == null ? tab : 5,
+                    children: [
+                      for (var i = 0; i < 5; i++)
+                        NavigatorPopHandler<Object?>(
+                          enabled: viewing == null && tab == i,
+                          onPopWithResult: (_) {
+                            if (viewing == null && tab == i) {
+                              keys[i].currentState?.maybePop();
+                            }
+                          },
+                          child: Navigator(
+                            key: keys[i],
+                            onGenerateRoute: (_) => MaterialPageRoute<void>(
+                              builder: (_) => pages[i],
+                            ),
+                          ),
                         ),
-                      ),
-                  ],
+                      if (viewing != null)
+                        Navigator(
+                          key: ValueKey(viewing),
+                          onGenerateRoute: (_) => MaterialPageRoute<void>(
+                            builder: (c) => switch (viewing) {
+                              1 => ModuleScreen(
+                                LibraryScope.of(c).modules.first,
+                                guided: true,
+                              ),
+                              2 => const SearchScreen(guided: true),
+                              3 => const DebateScreen(guided: true),
+                              4 => const SavedScreen(guided: true),
+                              _ => HomeScreen(switchTab: select),
+                            },
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ],
@@ -166,7 +224,7 @@ class _ShellState extends State<_Shell> {
               constraints: const BoxConstraints(maxWidth: 760),
               child: NavigationBar(
                 height: 68,
-                selectedIndex: tab,
+                selectedIndex: selected,
                 onDestinationSelected: select,
                 destinations: [
                   for (var i = 0; i < 5; i++)

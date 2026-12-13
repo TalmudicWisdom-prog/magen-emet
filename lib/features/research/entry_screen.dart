@@ -6,11 +6,31 @@ import '../../core/data/models.dart';
 import '../../core/design/components.dart';
 import '../../core/design/dialogs.dart';
 import '../../core/design/theme.dart';
+import '../evidence/evidence_card.dart';
 import '../documents/document_reader.dart';
 
 void openEntry(BuildContext c, Entry entry) {
   LibraryScope.of(c).visit(entry.id);
   openPage(c, EntryScreen(entry.id));
+}
+
+class ResearchPreview extends StatelessWidget {
+  const ResearchPreview(this.entry, {super.key});
+  final Entry entry;
+  @override
+  Widget build(BuildContext c) {
+    final lib = LibraryScope.of(c);
+    final refs = lib.refs(entry.id).map(ResearchEntity.new);
+    final panels = refs.where((x) => x.fields.containsKey('Panel')).toList()
+      ..sort((a, b) => a.fields['Panel']!.compareTo(b.fields['Panel']!));
+    final snippet = [
+      if (panels.isNotEmpty) panels.map((x) => x.title).join('   /   '),
+      if (entry.kind == 'Directory profile' || entry.id.startsWith('council.'))
+        ?lib.periodFor(entry.id),
+      entry.summary,
+    ].join('\n');
+    return EntryTile(entry, detail: snippet);
+  }
 }
 
 class EntryTile extends StatelessWidget {
@@ -47,7 +67,9 @@ class EntryTile extends StatelessWidget {
                         (doc != null
                             ? 'PDF · ${doc.count} pages · ${entry.evidence}'
                             : '${entry.kind} · ${lib.categoryName(entry)}'),
-                    style: Theme.of(c).textTheme.bodySmall,
+                    style: detail == null
+                        ? Theme.of(c).textTheme.bodySmall
+                        : Theme.of(c).textTheme.bodyMedium,
                   ),
                 ],
               ),
@@ -118,29 +140,23 @@ class EntryScreen extends StatelessWidget {
         source = lib.source(e.source),
         refs = lib.refs(id),
         related = lib.related(id);
-    final originals = lib.pref('original', 'Show') == 'Show';
+    final doc = lib.document(id);
     final citations = citationText(refs);
     final note = lib.note(id);
     return PageBody(
       narrow: true,
       children: [
         const BackLink(),
-        PageHeading(
-          e.title,
-          description: e.summary,
-          overline: lib.document(id) == null
-              ? e.kind.toUpperCase()
-              : 'RESEARCH LIBRARY  /  PDF',
-        ),
-        Wrap(
-          spacing: 8,
-          runSpacing: 6,
-          children: [
-            Chip(label: Text(e.evidence)),
-            Chip(label: Text(e.status)),
-          ],
-        ),
-        if (lib.document(id) case final doc?) DocumentActions(doc),
+        if (doc == null)
+          EvidenceCard(e, detail: true)
+        else ...[
+          PageHeading(
+            e.title,
+            description: e.summary,
+            overline: 'PDF  /  ${e.evidence.toUpperCase()}',
+          ),
+          DocumentActions(doc),
+        ],
         Wrap(
           spacing: 4,
           children: [
@@ -188,31 +204,12 @@ class EntryScreen extends StatelessWidget {
               ],
             ),
           ),
-        for (final doc in lib.documents)
-          if (doc.links[id] case final page?)
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: DocumentLink(doc, page),
-            ),
-        for (final f in e.fields.entries)
-          if (originals || !isOriginalField(f.key)) ...[
-            SectionTitle(f.key),
-            fieldText(f.value, original: isOriginalField(f.key)),
-            if ([
-              'Quick response',
-              'Academic response',
-              'Critical response',
-            ].contains(f.key))
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton.icon(
-                  onPressed: () => copyText(c, f.value, 'Response'),
-                  icon: const Icon(Icons.copy, size: 16),
-                  label: const Text('Copy response'),
-                ),
-              ),
-          ],
-        if (refs.isNotEmpty) const SectionTitle('Structured references'),
+        if (refs.isNotEmpty) const SectionTitle('Sources & further reading'),
+        for (final d in lib.documents)
+          if (d.links[id] case final page?) DocumentLink(d, page),
+        if (e.fields['Primary source'] case final primary?) fieldText(primary),
+        if (e.fields['Academic references'] case final sources?)
+          fieldText(sources),
         for (final r in refs)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
@@ -245,6 +242,8 @@ class EntryScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(lib.categoryName(e)),
+              Text('${e.status} · ${e.evidence}'),
+              SelectableText(e.id),
               Text('Last updated ${e.updated}'),
               const Divider(),
               Text(source['title']),

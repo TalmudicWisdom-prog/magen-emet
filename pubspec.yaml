@@ -1,7 +1,7 @@
 name: magen_emet
 description: An offline Jewish scriptural and historical research library.
 publish_to: none
-version: 0.1.0+1
+version: 0.2.0+2
 environment:
   sdk: '>=3.14.0 <4.0.0'
 dependencies:
@@ -15,6 +15,7 @@ dependencies:
   file_picker: ^13.6.1
   material_ui: ^1.1.0
   web: ^1.1.2
+  share_plus: ^13.3.1
 dev_dependencies:
   flutter_test:
     sdk: flutter

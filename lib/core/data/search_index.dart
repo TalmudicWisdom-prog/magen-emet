@@ -3,16 +3,54 @@ import 'dart:convert';
 import 'package:sqlite3/common.dart';
 import 'package:unorm_dart/unorm_dart.dart' as unicode;
 
+const _books = {
+  'isa': 'isaiah',
+  'gen': 'genesis',
+  'matt': 'matthew',
+  'mt': 'matthew',
+  'mat': 'matthew',
+  'mk': 'mark',
+  'mrk': 'mark',
+  'lk': 'luke',
+  'luk': 'luke',
+  'jn': 'john',
+  'joh': 'john',
+  'rom': 'romans',
+  'ps': 'psalms',
+  'psalm': 'psalms',
+  'sam': 'samuel',
+  'heb': 'hebrews',
+  'rev': 'revelation',
+  'cor': 'corinthians',
+  'jer': 'jeremiah',
+  'deut': 'deuteronomy',
+  'ex': 'exodus',
+  'zech': 'zechariah',
+  'dan': 'daniel',
+  'mic': 'micah',
+  'hos': 'hosea',
+  'gal': 'galatians',
+  'eph': 'ephesians',
+  'num': 'numbers',
+  'mal': 'malachi',
+  'pet': 'peter',
+  'prov': 'proverbs',
+  'hab': 'habakkuk',
+};
+final _bookRef = RegExp(r'\b(' + _books.keys.join('|') + r')\.?\s*(?=\d)');
+
 String normalize(String value) {
   final plain = unicode
       .nfd(value.toLowerCase())
       .replaceAll(RegExp(r'\p{M}+', unicode: true), '');
   return plain
-      .replaceAllMapped(
-        RegExp(r'\b(isa|gen|matt?|lk|jn)\.?\s*(?=\d)'),
-        (m) =>
-            '${const {'isa': 'isaiah', 'gen': 'genesis', 'mat': 'matthew', 'matt': 'matthew', 'lk': 'luke', 'jn': 'john'}[m[1]]} ',
-      )
+      .replaceAllMapped(_bookRef, (m) => '${_books[m[1]]} ')
+      .replaceAll(RegExp(r"['’]s\b"), '')
+      .replaceAll(RegExp(r'\bnicea\b'), 'nicaea')
+      .replaceAll(RegExp(r'\bjesus[’\x27]?s?\b'), 'jesus')
+      .replaceAll(RegExp(r'\bjech?onias?\b'), 'jeconiah')
+      .replaceAll(RegExp(r'\bzorobabel\b'), 'zerubbabel')
+      .replaceAll(RegExp(r'\bsalathiel\b'), 'shealtiel')
       .replaceAll(RegExp(r'[^\p{L}\p{N}]+', unicode: true), ' ')
       .trim();
 }
@@ -45,6 +83,11 @@ void indexLibrary(CommonDatabase db, bool fts) {
       r['title'],
       ...(jsonDecode(r['fields']) as Map).values.cast<String>(),
     ]);
+  }
+  for (final r in db.select(
+    'SELECT x.entry,c.title FROM entry_categories x JOIN categories c ON c.id=x.category',
+  )) {
+    (extra[r['entry']] ??= []).add(r['title']);
   }
   for (final r in db.select('SELECT entry,tag FROM entry_tags')) {
     (extra[r['entry']] ??= []).add(r['tag']);
@@ -83,6 +126,17 @@ List<String> termsFor(String input) {
     'how',
     'what',
     'why',
+    'who',
+    'whose',
+    'where',
+    'when',
+    'which',
+    'were',
+    'according',
+    'tell',
+    'me',
+    'please',
+    's',
     'are',
     'do',
     'that',

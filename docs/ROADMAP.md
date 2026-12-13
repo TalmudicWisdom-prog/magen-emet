@@ -1,8 +1,8 @@
 # Development roadmap
 
-## Phase 1 · application foundation
+## Phase 2 · local research and debate
 
-The current release provides the five-tab shell, fifteen module landings, SQLite catalog, local research exchange, structured references, debate responses, personal research tools, source registry and display settings. The catalog includes six owner-supplied PDFs with an offline reader and a source-linked council timeline. The accompanying records are drafts. The scripture reader awaits licensed edition text.
+The current release provides the five-tab shell, fifteen module landings, SQLite catalog, local research exchange, structured references, debate responses, personal research tools, source registry and display settings. The catalog includes six owner-supplied PDFs with an offline reader and a source-linked council timeline. Native studies now lead each collection. Selected chapters support the reference comparisons. The [inventory](CONTENT_INVENTORY.md) distinguishes editorial coverage from the original source collection.
 
 ### Verification and limitations
 
@@ -13,11 +13,9 @@ The current release provides the five-tab shell, fifteen module landings, SQLite
 - Imports use full versioned package snapshots. There is no personal backup, archival/deletion protocol, or visual content editor. Personal records stay in the installation.
 - Content licensing, corpus selection, verified author dates, academic evaluation and complete scripture acquisition remain editorial work. The manuscript image viewer and interactive historical graph have data hooks only.
 
-## Recommended Phase 2 · validate a small research collection
+## Next phase · verification and mobile validation
 
-1. Test a clean install, offline restart, navigation, file exchange, device text scaling and screen-reader use on Android and iOS phones and tablets. Include a foldable layout and an upgrade containing bookmarks and notes.
-2. Confirm source rights, proposed project licenses, and a repeatable editorial review workflow. Choose a small, explicitly cleared set of passages, sources and competing interpretations.
-3. Exercise that collection end to end, from initial import through review, cross-references, debate responses, search, export and a corrected second version. Verify citations and preservation of personal annotations.
-4. Use the findings to prioritize passage navigation, scripture aliases, improved search ranking and contributor tools. Measure import and indexing time before expanding the corpus.
-
-Keep online services optional to the core architecture. Preserve free access, local ownership and the prohibition on tracking, accounts as a prerequisite, and monetization.
+1. Review the native comparisons with a Hebrew and Greek reader. Check edition labels, variants, page alignment, historical locators and classifications independently. Prioritize the high-use genealogy, Isaiah, Tacitus and Nicaea records.
+2. Verify builds, downloads, sharing, assistive technology and offline upgrades on Android and iOS. Observe new users completing the tour and measure retrieval speed during a timed discussion.
+3. Add a user-controlled local personal backup and restore workflow before wider mobile distribution. Preserve the separation between private annotations and editorial exports.
+4. Expand licensed text coverage with edition-aware versification and review workflows. Resolve pending project license decisions and third-party rights before adding more material.

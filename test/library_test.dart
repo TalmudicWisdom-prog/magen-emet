@@ -20,7 +20,10 @@ void main() {
     'the six PDF records, page assets and cross-references resolve',
     () async {
       expect(lib.documents, hasLength(6));
-      expect(lib.forModule(lib.modules[13]), hasLength(6));
+      expect(
+        lib.forModule(lib.modules[13]).where((e) => lib.document(e.id) != null),
+        hasLength(6),
+      );
       final ids = {
         for (final m in lib.modules) ...[
           m.id,
@@ -33,7 +36,7 @@ void main() {
       for (final doc in lib.documents) {
         final record = lib.entry(doc.entryId);
         expect(lib.source(record.source)['status'], 'Permission documented');
-        expect(record.status, 'Draft');
+        expect(record.status, 'Under review');
         expect(assets.contains(doc.asset), isTrue);
         expect(ids.containsAll(doc.locations), isTrue);
         for (var page = 1; page <= doc.count; page++) {
@@ -72,7 +75,9 @@ void main() {
     },
   );
   test('upgrading the original catalog keeps bookmarks and notes', () {
-    final previous = jsonDecode(seed);
+    final previous = jsonDecode(
+      File('test/fixtures/starter_v2.json').readAsStringSync(),
+    );
     final p = previous['packages'][0];
     p['version'] = 1;
     p['entries'].removeWhere((e) => e['kind'] == 'Research');
@@ -100,29 +105,21 @@ void main() {
       expect(lib.importJson(sample), 0);
     },
   );
-  test(
-    'all modules, profiles, editions and illustrative entries initialize',
-    () {
-      expect(lib.modules, hasLength(15));
-      expect(lib.translations, hasLength(6));
-      expect(lib.forModule(lib.modules[4]), hasLength(13));
-      expect(
-        lib
-            .forModule(lib.modules[5])
-            .where((e) => e.kind == 'Directory profile'),
-        hasLength(11),
-      );
-      expect(
-        lib.search('').where((e) => e.kind == 'Demonstration'),
-        hasLength(4),
-      );
-      expect(lib.db.select('PRAGMA foreign_key_check'), isEmpty);
-      expect(
-        lib.forModule(lib.modules[4], chronology: true).first.title,
-        'Clement of Rome',
-      );
-    },
-  );
+  test('all modules, profiles, editions and native entries initialize', () {
+    expect(lib.modules, hasLength(15));
+    expect(lib.translations, hasLength(10));
+    expect(lib.forModule(lib.modules[4]), hasLength(13));
+    expect(
+      lib.forModule(lib.modules[5]).where((e) => e.kind == 'Directory profile'),
+      hasLength(11),
+    );
+    expect(lib.search('').where((e) => e.kind == 'Demonstration'), isEmpty);
+    expect(lib.db.select('PRAGMA foreign_key_check'), isEmpty);
+    expect(
+      lib.forModule(lib.modules[4], chronology: true).first.title,
+      'Clement of Rome',
+    );
+  });
   test('Unicode and reference lookup match on FTS and on the fallback', () {
     expect(lib.fts, isTrue);
     final other = Library(
@@ -135,7 +132,7 @@ void main() {
     for (final l in [lib, other]) {
       for (final query in ['Isa 7:14', 'παρθενος', 'עלמה', 'מְשִׁיחַ']) {
         if (query == 'מְשִׁיחַ') {
-          expect(l.search(query), isEmpty);
+          expect(l.search(query).map((e) => e.id), contains('hebrew.004'));
         } else {
           expect(l.search(query).map((e) => e.id), contains('study.isaiah'));
         }
@@ -244,10 +241,126 @@ void main() {
     db.userVersion = 1;
     db.execute("INSERT INTO settings VALUES ('theme','Dark')");
     migrate(db);
-    expect(db.userVersion, 2);
+    expect(db.userVersion, 3);
     expect(db.select('SELECT value FROM settings').single['value'], 'Dark');
     db.userVersion = 99;
     expect(() => migrate(db), throwsStateError);
     expect(db.userVersion, 99);
+  });
+
+  test('the released v2 catalog and schema upgrade in place', () async {
+    final db = sqlite3.openInMemory();
+    addTearDown(db.close);
+    final previous = Library(db, lib.modules);
+    previous.importJson(
+      File('test/fixtures/starter_v2.json').readAsStringSync(),
+    );
+    const id = 'study.genealogy';
+    previous.toggle(id);
+    previous.toggle(id, favorite: true);
+    previous.setNote(id, 'A private note');
+    previous.visit(id);
+    final cid = previous.createCollection('Study');
+    previous.collect(cid, id, true);
+    previous.setPref('page.nt', '12');
+    previous.setPref('scale', '1.3');
+    previous.setPref('tab', '2');
+    previous.setPref('theme', 'Dark');
+    final before = previous.search('').map((e) => e.id).toSet();
+    // Recreate exactly the v2 schema after loading its unmodified package.
+    db.execute('DROP TABLE entry_categories');
+    db.userVersion = 2;
+    final upgraded = await Library.load(db);
+    expect(db.userVersion, schemaVersion);
+    expect(upgraded.search('').map((e) => e.id), containsAll(before));
+    expect(upgraded.entry(id).kind, 'Research');
+    expect(upgraded.marked(id), isTrue);
+    expect(upgraded.marked(id, favorite: true), isTrue);
+    expect(upgraded.note(id), 'A private note');
+    expect(upgraded.recent.single.id, id);
+    expect(upgraded.inCollection(cid).single.id, id);
+    for (final pair in {
+      'page.nt': '12',
+      'scale': '1.3',
+      'tab': '2',
+      'theme': 'Dark',
+    }.entries) {
+      expect(upgraded.pref(pair.key, ''), pair.value);
+    }
+    expect(upgraded.importJson(seed), 0);
+    expect(db.select('PRAGMA foreign_key_check'), isEmpty);
+  });
+  test('every supplied comparison resolves two quoted panels to its exact guide page', () {
+    for (final k in ['nt', 'hebrew', 'prophecy']) {
+      final doc = lib.document('document.$k')!;
+      for (final (i, section) in doc.sections.indexed) {
+        final id = '$k.${(i + 1).toString().padLeft(3, '0')}';
+        expect(doc.links[id], section.page);
+        final refs = lib
+            .refs(id)
+            .where((x) => jsonDecode(x['fields'])['Panel'] != null);
+        expect(refs.length, 2);
+        for (final r in refs) {
+          final f = jsonDecode(r['fields']);
+          expect(section.title, contains(r['title']));
+          expect(f['English translation'], isNotEmpty);
+          if (f['Focus'] != null) {
+            expect(
+              (f['English translation'] as String).toLowerCase(),
+              contains((f['Focus'] as String).toLowerCase()),
+            );
+          }
+        }
+      }
+    }
+    expect(
+      lib.refs('study.genealogy').where((r) => r['kind'] == 'lineage'),
+      hasLength(6),
+    );
+    expect(lib.verses, hasLength(239));
+    for (final m in lib.modules.take(11)) {
+      for (final cat in m.categories) {
+        expect(lib.forModule(m, category: cat.id), isNotEmpty, reason: cat.id);
+      }
+    }
+  });
+  test('native results lead for natural questions, spellings and abbreviated references', () {
+    final fallback = Library(
+      sqlite3.openInMemory(),
+      lib.modules,
+      enableFts: false,
+    );
+    addTearDown(fallback.db.close);
+    fallback.importJson(seed);
+    for (final index in [lib, fallback]) {
+      for (final pair in {
+        "Who was Joseph's father?": 'nt.001',
+        'Genealogies of Jesus': 'study.genealogy',
+        'Matthew 1:16': 'nt.001',
+        'Mt.1:16': 'nt.001',
+        'Luke 3:23': 'nt.001',
+        'Lk 3:23': 'nt.001',
+        'Isaiah 7:14': 'study.isaiah',
+        'Almah': 'hebrew.001',
+        'עַלְמָה': 'study.isaiah',
+        'Virgin birth': 'prophecy.001',
+        'Tacitus': 'profile.tacitus',
+        'Chrestians': 'topic.chrestians',
+        'Council of Nicea': 'council.nicaea-i',
+        'Messiah requirements': 'expectation.1',
+        'Death of Judas': 'nt.050',
+      }.entries) {
+        final hits = index.search(pair.key);
+        expect(hits, isNotEmpty, reason: pair.key);
+        if (pair.key == 'Virgin birth') {
+          expect(
+            hits.take(3).map((e) => e.id),
+            containsAll(['study.isaiah', 'prophecy.001']),
+          );
+        } else {
+          expect(hits.first.id, pair.value, reason: pair.key);
+        }
+      }
+    }
   });
 }

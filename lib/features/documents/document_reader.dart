@@ -10,9 +10,14 @@ import '../../core/design/theme.dart';
 import '../../core/platform/original_pdf.dart'
     if (dart.library.js_interop) '../../core/platform/original_pdf_web.dart';
 
-Future<void> _original(BuildContext c, LibraryDocument doc, int page) async {
+Future<void> _original(
+  BuildContext c,
+  LibraryDocument doc,
+  int page, {
+  bool download = false,
+}) async {
   try {
-    await openOriginal(doc, page);
+    await openOriginal(doc, page, download: download);
   } catch (_) {
     if (c.mounted) {
       inform(c, 'Could not open the original file. Try reading it in the app.');
@@ -72,13 +77,15 @@ class DocumentActions extends StatelessWidget {
                   icon: const Icon(Icons.manage_search),
                   label: const Text('Contents & search'),
                 ),
-                TextButton.icon(
-                  onPressed: () => _original(c, doc, 1),
-                  icon: Icon(kIsWeb ? Icons.open_in_new : Icons.download),
-                  label: Text(
-                    kIsWeb ? 'Open original PDF' : 'Save original PDF',
+                DownloadOriginal(doc),
+                if (kIsWeb)
+                  TextButton.icon(
+                    onPressed: () => _original(c, doc, page),
+                    icon: Icon(kIsWeb ? Icons.open_in_new : Icons.download),
+                    label: Text(
+                      kIsWeb ? 'Open original PDF' : 'Save original PDF',
+                    ),
                   ),
-                ),
               ],
             ),
           ],
@@ -86,6 +93,17 @@ class DocumentActions extends StatelessWidget {
       ),
     );
   }
+}
+
+class DownloadOriginal extends StatelessWidget {
+  const DownloadOriginal(this.doc, {super.key});
+  final LibraryDocument doc;
+  @override
+  Widget build(BuildContext c) => TextButton.icon(
+    icon: const Icon(Icons.download_outlined),
+    label: const Text('Download Original PDF'),
+    onPressed: () => _original(c, doc, 1, download: true),
+  );
 }
 
 class DocumentLink extends StatelessWidget {
@@ -99,12 +117,19 @@ class DocumentLink extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: Surface(
         padding: EdgeInsets.zero,
-        child: ListTile(
-          leading: const Icon(Icons.picture_as_pdf_outlined),
-          title: Text(entry.title),
-          subtitle: Text('${entry.evidence} · Open page $page of ${doc.count}'),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => readDocument(c, doc, page),
+        child: Column(
+          children: [
+            ListTile(
+              leading: const Icon(Icons.picture_as_pdf_outlined),
+              title: Text(entry.title),
+              subtitle: Text(
+                '${entry.evidence} · Open page $page of ${doc.count}',
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => readDocument(c, doc, page),
+            ),
+            DownloadOriginal(doc),
+          ],
         ),
       ),
     );

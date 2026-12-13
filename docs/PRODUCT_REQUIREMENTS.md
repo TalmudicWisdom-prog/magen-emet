@@ -1,4 +1,4 @@
-# Phase 1 product requirements
+# Product requirements through Phase 2
 
 Magen Emet supports Jewish scriptural defense and historical research with traceable sources and fast retrieval during discussion. Researchers can compare readings and counterarguments while preserving disagreements and uncertainty. A contributor can update the research catalog independently of the application.
 
@@ -21,12 +21,12 @@ The application, its features and research updates are free. It has no mandatory
 | 09 Manuscripts and Textual Criticism | Nine categories, manuscript identifiers, textual variants, image and annotation references |
 | 10 Archaeology and Physical Evidence | Seven categories for discoveries, inscriptions, relics, investigations, and conflicting claims |
 | 11 Apostolic Succession and Martyrdom | Seven categories and directed links between historical entities |
-| 12 Scripture Library | Six registered editions, edition selector, original-language preference, and import-ready reader |
+| 12 Scripture Library | Ten edition registrations with three chapters across four editions, selectable texts and an original-language preference |
 | 13 Debate Toolkit | Local claim search, quick and academic responses, citations, counterarguments, copy and bookmark actions |
 | 14 Academic Research Library | Thirteen categories including study guides, DOI, ISBN, lexicons and bibliographies |
 | 15 Personal Research | Bookmarks, favorites, notes, collections, recent entries and chronological reading history |
 
-The complete named category inventory lives in [modules.json](../assets/content/modules.json). Each category resolves to a filtered collection or a working tool.
+The complete named category inventory lives in [modules.json](../assets/content/modules.json). Only populated categories appear in the interface. The inventory records missing material. The user tools open directly.
 
 ## Acceptance paths
 
@@ -35,7 +35,10 @@ The complete named category inventory lives in [modules.json](../assets/content/
 3. Save a note and bookmark. Close and reopen the database. The entry and personal changes remain associated with the same ID.
 4. Change theme, text size, translation and original-text preferences. Reopen Settings to see persisted values.
 5. Export the catalog, reimport the same version, then import an invalid update. The duplicate is harmless and the invalid transaction leaves the library intact.
-6. Open an edition with no imported text. The reader identifies what is missing. No third-party text download runs.
+6. Select an available chapter and change editions. Identify each reading by its edition. No automatic scripture download runs.
+7. Reach quoted evidence within two taps from Home. Compare four genealogical differences and inspect both complete lists, allowing for opposite direction and distinct branches.
+8. Locate all 209 numbered comparisons by record, view the six original documents and download their original bytes. Retain the compiler’s page mapping and the difference between an argument and evidence.
+9. Complete, skip and replay the local tutorial. Search, copy a response and bookmark an entry during debate without a network.
+10. Upgrade a version 2 installation without clearing storage. Reopen the browser offline, verify personal state and confirm the new catalog.
 
-The delivered scope is an application foundation. Corpus acquisition, editorial production, interactive graph and image viewing, accounts, monetization, and hosted delivery are outside Phase 1.
-
+Use [the editorial inventory](CONTENT_INVENTORY.md) and [acceptance results](UX_TESTING.md) to distinguish working paths, unverified scholarship and pending platform checks. No account, analytics, monetization, AI service or remote content infrastructure is in scope.

@@ -1,0 +1,47 @@
+name: magen_emet
+description: An offline Jewish scriptural and historical research library.
+publish_to: none
+version: 0.1.0+1
+environment:
+  sdk: '>=3.14.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  sqlite3: ^3.9.3
+  path_provider: ^2.1.5
+  unorm_dart: ^0.3.2
+  file_picker: ^13.6.1
+  material_ui: ^1.1.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/content/
+    - assets/licenses/
+    - assets/art/
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+    - family: Aramaic
+      fonts:
+        - asset: assets/fonts/NotoSansImperialAramaic-Regular.ttf
+    - family: LibrarySans
+      fonts:
+        - asset: assets/fonts/NotoSans-Regular.ttf
+        - asset: assets/fonts/NotoSans-Bold.ttf
+          weight: 700
+    - family: LibrarySerif
+      fonts:
+        - asset: assets/fonts/NotoSerifDisplay-Regular.ttf
+        - asset: assets/fonts/NotoSerifDisplay-Italic.ttf
+          style: italic
+    - family: Hebrew
+      fonts:
+        - asset: assets/fonts/NotoSerifHebrew-Regular.ttf
+

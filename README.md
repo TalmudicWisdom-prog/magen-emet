@@ -8,6 +8,21 @@ Magen Emet is a free, offline-first research library and debate app built with F
 
 Start with **Home → Messianic Prophecies → Christian claims of messianic fulfillment → Reading Isaiah 7:14 in context**. Open a linked passage or word, bookmark the study, and add a note. Search for `Isa 7:14`, `אמת`, or `παρθενος`. The Debate tab presents short and academic responses from the local catalog.
 
+## Read the six PDFs
+
+**Search → PDF resources** lists all six original PDFs. Open a record to read it, resume from the last page, search the contents, or bookmark and annotate the record. Use the page counter to jump to another page. The text view supports selection and larger system text. Check the page layout or original PDF before quoting.
+
+| Resource | Primary location | Pages |
+| --- | --- | --- |
+| Contradictions in the NT | New Testament Contradictions | 21 |
+| Hebrew Misreadings & Translation Disputes | Translation and Linguistic Analysis · Biblical Hebrew | 12 |
+| Prophecies Misquoted in the NT | Tanakh vs. New Testament · Messianic Prophecies under Christian claims | 13 |
+| The 21 Ecumenical Councils | Church Councils and Doctrinal Development | 38 |
+| Early Christian Councils Illustrated | Church Councils and Doctrinal Development | 6 |
+| Mythicism Complete | Christian Origins · Mythicism | 108 |
+
+The Academic Research Library groups the five guides under **Study guides** and the website capture under **Research websites**. The documents represent their compilers’ positions. The timeline uses 21 councils in the Roman Catholic enumeration and 13 other entries with page citations. The PDF collection adds about 55 MiB to offline storage. Allow the first cache installation to finish on a reliable connection.
+
 ## Run
 
 Use Flutter stable 3.50.2 with Dart 3.14.2, the versions used for this workspace. The first developer build downloads locked dependencies and platform toolchain artifacts. Native app use after installation is offline.
@@ -61,7 +76,9 @@ lib/
                  scripture reader, settings and attribution
 assets/
   art/           Original illustrative folio
-  content/       Module catalog and versioned research package
+  content/       Module catalog, research package, PDF manifest and search text
+  papers/        Six original PDFs with edition-specific rights
+  pages/         Local page images for zoom and offline reading
   fonts/         Local interface and original-language typefaces
   licenses/      Notices for bundled third-party assets
 docs/            Requirements, architecture, editorial standards and roadmap
@@ -73,7 +90,7 @@ tool/            Offline web release build and cache manifest generation
 
 The app stores research and personal data in one device-local SQLite database. Settings → Import and export accepts and saves JSON research bundles. Personal notes, reading history, collections, bookmarks, and settings stay out of editorial exports. Clearing browser site data or uninstalling the native app can erase personal work. Phase 1 has no personal backup or synchronization service.
 
-No signup, ads, paid features, analytics, or tracking are present. Complete scripture texts and third-party research datasets are outside this release. The source registry records pending rights and editorial checks.
+No signup, ads, paid features, analytics, or tracking are present. Complete scripture editions remain outside this release. The source registry distinguishes owner-confirmed PDF redistribution from editorial verification.
 
 ## Contributor documents
 

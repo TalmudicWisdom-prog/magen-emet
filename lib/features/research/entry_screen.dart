@@ -6,6 +6,7 @@ import '../../core/data/models.dart';
 import '../../core/design/components.dart';
 import '../../core/design/dialogs.dart';
 import '../../core/design/theme.dart';
+import '../documents/document_reader.dart';
 
 void openEntry(BuildContext c, Entry entry) {
   LibraryScope.of(c).visit(entry.id);
@@ -17,38 +18,46 @@ class EntryTile extends StatelessWidget {
   final Entry entry;
   final String? detail;
   @override
-  Widget build(BuildContext c) => Padding(
-    padding: const EdgeInsets.only(bottom: 8),
-    child: Surface(
-      onTap: () => openEntry(c, entry),
-      child: Row(
-        children: [
-          SymbolTile(
-            entry.kind == 'Directory profile'
-                ? Icons.person_outline
-                : Icons.article_outlined,
-            LibraryDesign.tones[0],
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(entry.title, style: serif(c, 20)),
-                const SizedBox(height: 4),
-                Text(
-                  detail ??
-                      '${entry.kind} · ${LibraryScope.of(c).categoryName(entry)}',
-                  style: Theme.of(c).textTheme.bodySmall,
-                ),
-              ],
+  Widget build(BuildContext c) {
+    final lib = LibraryScope.of(c);
+    final doc = lib.document(entry.id);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Surface(
+        onTap: () => openEntry(c, entry),
+        child: Row(
+          children: [
+            SymbolTile(
+              doc != null
+                  ? Icons.picture_as_pdf_outlined
+                  : entry.kind == 'Directory profile'
+                  ? Icons.person_outline
+                  : Icons.article_outlined,
+              LibraryDesign.tones[doc == null ? 0 : 1],
             ),
-          ),
-          const Icon(Icons.chevron_right, size: 19),
-        ],
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(entry.title, style: serif(c, 20)),
+                  const SizedBox(height: 4),
+                  Text(
+                    detail ??
+                        (doc != null
+                            ? 'PDF · ${doc.count} pages · ${entry.evidence}'
+                            : '${entry.kind} · ${lib.categoryName(entry)}'),
+                    style: Theme.of(c).textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right, size: 19),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 Future<void> copyText(BuildContext c, String text, String label) async {
@@ -119,7 +128,9 @@ class EntryScreen extends StatelessWidget {
         PageHeading(
           e.title,
           description: e.summary,
-          overline: e.kind.toUpperCase(),
+          overline: lib.document(id) == null
+              ? e.kind.toUpperCase()
+              : 'RESEARCH LIBRARY  /  PDF',
         ),
         Wrap(
           spacing: 8,
@@ -129,6 +140,7 @@ class EntryScreen extends StatelessWidget {
             Chip(label: Text(e.status)),
           ],
         ),
+        if (lib.document(id) case final doc?) DocumentActions(doc),
         Wrap(
           spacing: 4,
           children: [
@@ -176,6 +188,12 @@ class EntryScreen extends StatelessWidget {
               ],
             ),
           ),
+        for (final doc in lib.documents)
+          if (doc.links[id] case final page?)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: DocumentLink(doc, page),
+            ),
         for (final f in e.fields.entries)
           if (originals || !isOriginalField(f.key)) ...[
             SectionTitle(f.key),

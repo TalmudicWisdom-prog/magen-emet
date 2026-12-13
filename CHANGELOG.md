@@ -1,5 +1,11 @@
 # Changelog
 
+## Research package 2 · PDF resources
+
+- Added six original PDFs and 198 pages of searchable, zoomable offline reading with last-page restoration.
+- Linked the documents to subject modules, profiles, studies and 34 chronological council entries. Added Study guides under the Academic Research Library.
+- Recorded owner-confirmed redistribution separately from editorial verification. Existing notes and bookmarks retain their IDs.
+
 ## 0.1.0+1 · Phase 1
 
 - Initialized the Flutter project with Android, iOS and browser runners.

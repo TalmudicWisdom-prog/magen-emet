@@ -223,7 +223,7 @@ class SourcesScreen extends StatelessWidget {
         const BackLink(),
         const PageHeading(
           'Sources, Licenses & Attribution',
-          description: 'A registry of proposed sources, rights holders, and edition-specific verification.',
+          description: 'Bundled and proposed resources, attribution and edition-specific verification. Permission to distribute a PDF does not establish the accuracy of its claims.',
         ),
         const SectionTitle('Project licensing'),
         const Text(

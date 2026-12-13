@@ -65,3 +65,9 @@ This independent package uses the built-in Biblical Hebrew category and referenc
 To update a package, include its complete snapshot with the same IDs and a larger version. Keep all existing source, entity and entry IDs and preserve entity kinds. The importer can add records and replace metadata or links. In-place updates preserve personal data. Removal of published records needs a future archival policy.
 
 An identical version and payload is idempotent. Object key order is ignored. Array order remains significant. A duplicate ID, an older update, conflicting same-version content or an invalid reference rejects the whole transaction. A bundle may use forward references between packages. Validation and index rebuild happen together. The current importer holds the snapshot in memory and targets small reviewed packages.
+
+## PDF release assets
+
+The bundled magen.starter version 2 preserves previous IDs. The six document entries use document.<id> and the timeline uses event and citation entities. Their records travel with the research JSON. Binary files, the page index and local reading positions stay outside that exchange.
+
+To change a document edition, first check its redistribution terms. Place the approved file in assets/papers, review its SHA-256 digest, page count, locations, links and section titles in assets/content/documents.json, and update the corresponding source, publication and entry. Maintain the stable IDs and bump the package version. Run `python3 tool/prepare_documents.py` with PyMuPDF and WebP-enabled Pillow to rebuild the page images and text. Review the extracted order, page links, and visual layout against the original. Remove obsolete images from the generated directories when replacing a shorter edition. Prebuilt reading assets are checked in, so ordinary Flutter builds need neither PDF conversion tool.

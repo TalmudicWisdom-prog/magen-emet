@@ -8,6 +8,7 @@ import '../../core/design/components.dart';
 import '../../core/design/theme.dart';
 import '../research/entry_screen.dart';
 import '../scripture/reader_screen.dart';
+import '../documents/document_reader.dart';
 import 'module_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -45,6 +46,7 @@ class _HomeScreenState extends State<HomeScreen> {
         )
         .toList();
     final entries = q.isEmpty ? <Entry>[] : lib.search(query);
+    final pdfMatches = documentMatches(c, query);
     return PageBody(
       storageKey: 'home',
       children: [
@@ -254,7 +256,8 @@ class _HomeScreenState extends State<HomeScreen> {
         if (query.trim().isNotEmpty) ...[
           const SectionTitle('Matching research'),
           ...entries.map(EntryTile.new),
-          if (entries.isEmpty)
+          ...pdfMatches,
+          if (entries.isEmpty && pdfMatches.isEmpty)
             const EmptyState(
               'No matching entries',
               'Try a title, a passage, or a keyword.',

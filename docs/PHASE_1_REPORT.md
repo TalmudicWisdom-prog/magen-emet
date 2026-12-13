@@ -4,6 +4,8 @@
 
 The Flutter foundation builds and runs in Chromium. Android and iOS project runners are present. Their native builds and device behavior are pending platform testing.
 
+This report describes the original foundation. The [subsequent PDF release](../CHANGELOG.md) adds six documents and a linked timeline.
+
 ## 1. Delivered features
 
 Home includes a searchable, filterable directory of all fifteen requested modules, category navigation, list and grid views, and shortcuts to the scripture reader, debate tools and saved research. Each bottom tab has its own navigation history. The selected tab persists across launches.

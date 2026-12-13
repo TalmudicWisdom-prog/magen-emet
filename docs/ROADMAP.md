@@ -2,7 +2,7 @@
 
 ## Phase 1 · application foundation
 
-The current release provides the five-tab shell, fifteen module landings, SQLite catalog, local research exchange, structured references, debate responses, personal research tools, source registry and display settings. The bundled dataset is an editorial demonstration. Categories without studies explain how content will appear. The council timeline and scripture reader can display linked imports and begin empty.
+The current release provides the five-tab shell, fifteen module landings, SQLite catalog, local research exchange, structured references, debate responses, personal research tools, source registry and display settings. The catalog includes six owner-supplied PDFs with an offline reader and a source-linked council timeline. The accompanying records are drafts. The scripture reader awaits licensed edition text.
 
 ### Verification and limitations
 

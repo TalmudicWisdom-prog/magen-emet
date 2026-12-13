@@ -54,7 +54,9 @@ const prefix = 'magen-emet:' + self.registration.scope + ':';
 const cacheName = prefix + VERSION;
 const files = FILES;
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(files)));
+  // A new release can reuse paths even when the previous HTTP cache is fresh.
+  const requests = files.map(path => new Request(path, {cache: 'reload'}));
+  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(requests)));
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
@@ -68,8 +70,12 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || new URL(event.request.url).origin !== location.origin) return;
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
-    const hit = await cache.match(event.request.mode === 'navigate' ? 'index.html' : event.request,
-                                  {ignoreSearch: true});
+    // PDF links are navigations too. Serve the actual file on offline opens.
+    const hit = await cache.match(event.request, {ignoreSearch: true});
+    if (!hit && event.request.mode === 'navigate' &&
+        new URL(event.request.url).pathname === new URL(self.registration.scope).pathname) {
+      return (await cache.match('index.html')) || fetch(event.request);
+    }
     return hit || fetch(event.request);
   })());
 });

@@ -23,7 +23,7 @@ The application, its features and research updates are free. It has no mandatory
 | 11 Apostolic Succession and Martyrdom | Seven categories and directed links between historical entities |
 | 12 Scripture Library | Six registered editions, edition selector, original-language preference, and import-ready reader |
 | 13 Debate Toolkit | Local claim search, quick and academic responses, citations, counterarguments, copy and bookmark actions |
-| 14 Academic Research Library | Twelve publication/reference categories, including DOI, ISBN, lexicons and bibliographies |
+| 14 Academic Research Library | Thirteen categories including study guides, DOI, ISBN, lexicons and bibliographies |
 | 15 Personal Research | Bookmarks, favorites, notes, collections, recent entries and chronological reading history |
 
 The complete named category inventory lives in [modules.json](../assets/content/modules.json). Each category resolves to a filtered collection or a working tool.

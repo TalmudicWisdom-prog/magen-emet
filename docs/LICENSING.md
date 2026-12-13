@@ -13,7 +13,13 @@ The objective is free redistribution and modification under the applicable licen
 
 ## Research registry
 
-[The starter package](../assets/content/starter.json) names the proposed sources, including Mythicism and the searchable PDF, Sefaria, Klein’s dictionary, Lexham, Berean datasets, SBLGNT, the Masoretic Text, JPS 1917, the Septuagint, traditional Jewish commentary and academic publications. Source rights and verification remain pending. The six edition records provide selector metadata. The demonstration package contains original exercises, individual words, factual identifiers and reference locators. No complete scripture dataset, scraped website, PDF, commentary collection or manuscript image is included.
+[The starter package](../assets/content/starter.json) names the proposed sources, including Mythicism and the searchable PDF, Sefaria, Klein’s dictionary, Lexham, Berean datasets, SBLGNT, the Masoretic Text, JPS 1917, the Septuagint, traditional Jewish commentary and academic publications. Proposed datasets require individual rights and editorial review. The six edition records provide selector metadata. The demonstration package contains original exercises, individual words, factual identifiers and reference locators. The separately supplied PDFs are listed below. Complete scripture datasets remain outside the package.
+
+## Supplied PDF editions
+
+On December 12, 2026 the project owner confirmed redistribution rights for all six supplied PDFs, including the searchable capture of mythicism.web.app. The registry marks this as **Permission documented** on the strength of the owner's statement. The original terms still apply. Independent verification of ownership, permissions for further uses and editorial review remain pending. The proposed MIT and CC0 grants exclude these PDFs, their page images and extracted text. The website itself has a separate registry entry.
+
+[The document manifest](../assets/content/documents.json) identifies the exact filenames, page counts and SHA-256 digests for the NT comparison guide, both council guides, Hebrew comparisons, prophecy comparisons and the Mythicism capture. Original PDF bytes are retained in [papers](../assets/papers). Page renderings preserve the published layout. The automatic extraction is a reading and search aid. Embedded links are available through the original PDF and may lead to third-party websites. The app does not crawl those links.
 
 For a later import, verify the individual text, transcription, translation, apparatus, and media rights. Record attribution, the exact terms or permission record, and any export restrictions. A dated original work and its modern digital edition can carry different rights. Include only material suitable for the app’s local use and research export workflow.
 

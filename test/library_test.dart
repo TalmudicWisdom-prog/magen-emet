@@ -17,6 +17,76 @@ void main() {
   });
   tearDown(() => lib.db.close());
   test(
+    'the six PDF records, page assets and cross-references resolve',
+    () async {
+      expect(lib.documents, hasLength(6));
+      expect(lib.forModule(lib.modules[13]), hasLength(6));
+      final ids = {
+        for (final m in lib.modules) ...[
+          m.id,
+          ...m.categories.map((c) => c.id),
+        ],
+      };
+      final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+      final assets = manifest.listAssets().toSet();
+      var total = 0;
+      for (final doc in lib.documents) {
+        final record = lib.entry(doc.entryId);
+        expect(lib.source(record.source)['status'], 'Permission documented');
+        expect(record.status, 'Draft');
+        expect(assets.contains(doc.asset), isTrue);
+        expect(ids.containsAll(doc.locations), isTrue);
+        for (var page = 1; page <= doc.count; page++) {
+          expect(assets.contains(doc.image(page)), isTrue);
+          expect(doc.heading(page), isNotEmpty);
+          total++;
+        }
+        for (final id in doc.links.keys) {
+          expect(lib.entry(id).id, id);
+        }
+      }
+      expect(total, 198);
+      expect(lib.document('document.nt')!.sections, hasLength(100));
+      final hebrew = lib.document('document.hebrew')!;
+      final prophecy = lib.document('document.prophecy')!;
+      expect(hebrew.sections, hasLength(51));
+      expect(prophecy.sections, hasLength(58));
+      expect(hebrew.findPages('הָעַלְמָה'), contains(1));
+      expect(prophecy.findPages('Isa 7:14'), [1]);
+      expect(prophecy.appearsIn('m03', 'm03.c1'), isFalse);
+      expect(prophecy.appearsIn('m03', 'm03.c2'), isTrue);
+      expect(
+        lib.document('document.nt')!.findPages('Matthew 1:1'),
+        isNot(contains(1)),
+      );
+      expect(
+        lib.document('document.mythicism')!.findPages('stylometry'),
+        contains(73),
+      );
+      expect(lib.entry('document.mythicism').evidence, 'Hypothesis');
+      final timeline = lib.forModule(lib.modules[7], chronology: true);
+      expect(timeline.first.id, 'council.jerusalem');
+      expect(timeline.last.id, 'council.vatican-ii');
+      expect(timeline.where((e) => e.category == 'm08.c1'), hasLength(21));
+      expect(lib.related('council.nicaea-i'), hasLength(2));
+    },
+  );
+  test('upgrading the original catalog keeps bookmarks and notes', () {
+    final previous = jsonDecode(seed);
+    final p = previous['packages'][0];
+    p['version'] = 1;
+    p['entries'].removeWhere((e) => e['kind'] == 'Research');
+    final old = Library(sqlite3.openInMemory(), lib.modules);
+    addTearDown(old.db.close);
+    old.importJson(jsonEncode(previous));
+    old.toggle('study.isaiah');
+    old.setNote('study.isaiah', 'Check both editions');
+    expect(old.importJson(seed), 1);
+    expect(old.marked('study.isaiah'), isTrue);
+    expect(old.note('study.isaiah'), 'Check both editions');
+    expect(old.importJson(seed), 0);
+  });
+  test(
     'the documented independent package imports and links to the starter',
     () {
       final guide = File('docs/CONTENT_IMPORT.md').readAsStringSync();
@@ -120,12 +190,12 @@ void main() {
         e = p['entries'][0];
     e['title'] = 'Revised heading';
     expect(() => lib.importJson(jsonEncode(bundle)), throwsFormatException);
-    p['version'] = 2;
+    p['version']++;
     expect(lib.importJson(jsonEncode(bundle)), 1);
     expect(lib.note('study.isaiah'), 'Keep note');
     expect(lib.search('Revised heading').single.title, 'Revised heading');
     final existing = lib.exportJson();
-    p['version'] = 3;
+    p['version']++;
     e['title'] = 'Rollback check';
     e['refs'].add({'entity': 'missing.id', 'role': 'Primary-source evidence'});
     expect(
@@ -141,7 +211,7 @@ void main() {
   });
   test('export round trip and linked reader text', () {
     final bundle = jsonDecode(seed), p = bundle['packages'][0];
-    p['version'] = 2;
+    p['version']++;
     p['entities'].add({
       'id': 'example.reader',
       'kind': 'passage',

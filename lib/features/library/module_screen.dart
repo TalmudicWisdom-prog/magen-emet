@@ -29,6 +29,9 @@ class _ModuleScreenState extends State<ModuleScreen> {
       chronology: m.id == 'm08' || chronological,
     );
     final tool = ['m12', 'm13', 'm15'].contains(m.id);
+    final documents = lib.documents.where(
+      (doc) => doc.appearsIn(m.id, category),
+    );
     return PageBody(
       narrow: true,
       storageKey: m.id,
@@ -79,13 +82,20 @@ class _ModuleScreenState extends State<ModuleScreen> {
                 ),
             ],
           ),
-          SectionTitle(
-            m.id == 'm08'
-                ? 'Council timeline'
-                : m.id == 'm05' || m.id == 'm06'
-                ? 'Directory and research'
-                : 'Research entries',
-          ),
+          if (documents.isNotEmpty) ...[
+            const SectionTitle('PDF resources'),
+            for (final doc in documents) EntryTile(lib.entry(doc.entryId)),
+          ],
+          if (results.isNotEmpty || documents.isEmpty)
+            SectionTitle(
+              m.id == 'm08'
+                  ? 'Council timeline'
+                  : m.id == 'm14'
+                  ? 'Library resources'
+                  : m.id == 'm05' || m.id == 'm06'
+                  ? 'Directory and research'
+                  : 'Research entries',
+            ),
           if (m.id == 'm05')
             Wrap(
               spacing: 8,
@@ -105,7 +115,7 @@ class _ModuleScreenState extends State<ModuleScreen> {
                   ? lib.periodFor(e.id)
                   : null,
             ),
-          if (results.isEmpty)
+          if (results.isEmpty && documents.isEmpty)
             const EmptyState(
               'No entries in this collection',
               'Research records will appear here when an editor imports a content package.',

@@ -5,6 +5,7 @@ import '../../core/data/search_index.dart';
 import '../../core/design/components.dart';
 import '../library/module_screen.dart';
 import '../research/entry_screen.dart';
+import '../documents/document_reader.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -36,6 +37,7 @@ class _SearchScreenState extends State<SearchScreen> {
             if (normalize(cat.title).contains(q)) (m, cat),
     ];
     final entities = lib.searchEntities(q);
+    final pdfMatches = documentMatches(c, query);
     return PageBody(
       narrow: true,
       storageKey: 'search',
@@ -65,11 +67,17 @@ class _SearchScreenState extends State<SearchScreen> {
           onChanged: (v) => setState(() => query = v),
         ),
         if (q.isEmpty) ...[
+          if (lib.documents.isNotEmpty) ...[
+            const SectionTitle('PDF resources'),
+            for (final doc in lib.documents) EntryTile(lib.entry(doc.entryId)),
+          ],
           const SectionTitle('Start with a demonstration'),
           ...entries.where((e) => e.kind == 'Demonstration').map(EntryTile.new),
         ] else ...[
-          SectionTitle('Research entries (${entries.length})'),
+          if (entries.isNotEmpty)
+            SectionTitle('Research entries (${entries.length})'),
           ...entries.map(EntryTile.new),
+          ...pdfMatches,
           if (entities.isNotEmpty) ...[
             const SectionTitle('References'),
             for (final x in entities)
@@ -98,6 +106,7 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
           ],
           if (entries.isEmpty &&
+              pdfMatches.isEmpty &&
               modules.isEmpty &&
               categories.isEmpty &&
               entities.isEmpty)

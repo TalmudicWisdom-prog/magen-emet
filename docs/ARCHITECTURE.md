@@ -39,3 +39,8 @@ The release build self-hosts its fonts, engine and SQLite binary. Its generated 
 
 A manuscript record can identify provenance, shelfmark, image asset and annotation reference. The eventual viewer can resolve approved assets and store coordinates separately. Directed, labeled links between individuals, writings and events form the input to a future graph. The reader resolves passage-to-edition links and renders supplied text. No manuscript images, complete Bible, remote database editor, account service, or automated content delivery ships here.
 
+## PDF reading
+
+Each supplied PDF has a normal research record and a publication entity. Bundled document metadata links records to modules, categories, profiles and individual council pages. The app keeps the original PDF, a WebP reading copy of each page and text extracted from that page. Page numbers are one-based PDF positions. Global and document search normalize phrases in the extracted text and section titles locally, independently of SQLite FTS. Image-only text, unusual fonts, diacritics and column order can affect extraction.
+
+The Flutter reader uses InteractiveViewer and loads one page at a time. The last page is a local setting keyed by document ID. Bookmarks and notes belong to the document record. Web uses package:web 1.1.2 for a same-origin link to the original PDF. Native uses file_picker to save a copy for another viewer. The offline worker caches PDFs, renderings and index data and resolves PDF navigations before the application entry page. Only links from the bundled manifest can open asset paths.

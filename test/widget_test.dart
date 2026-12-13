@@ -12,6 +12,33 @@ void main() {
     lib = await Library.load(sqlite3.openInMemory());
   });
   tearDown(() => lib.db.close());
+  testWidgets('read a PDF, change pages, switch to text and resume', (t) async {
+    t.view.physicalSize = const Size(390, 844);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
+    await t.pumpWidget(MagenApp(lib));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Search').last);
+    await t.pumpAndSettle();
+    await t.tap(find.text('Contradictions in the NT'));
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.text('Read PDF'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Read PDF'));
+    await t.pumpAndSettle();
+    expect(find.text('Page 1 of 21'), findsOneWidget);
+    await t.tap(find.byTooltip('Zoom in'));
+    await t.pumpAndSettle();
+    await t.tap(find.byTooltip('Next page'));
+    await t.pumpAndSettle();
+    await t.tap(find.byTooltip('Show extracted text'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('Genesis 32:30'), findsOneWidget);
+    await t.tap(find.byTooltip('Back'));
+    await t.pumpAndSettle();
+    expect(find.text('Resume on page 2'), findsOneWidget);
+  });
   testWidgets(
     'debate displays the cited passages and keeps the selected text size',
     (t) async {

@@ -5,12 +5,18 @@ import 'package:flutter/services.dart';
 import 'package:sqlite3/common.dart';
 
 import 'content_import.dart';
+import 'documents.dart';
 import 'models.dart';
 import 'schema.dart';
 import 'search_index.dart';
 
 class Library extends ChangeNotifier {
-  Library(this.db, this.modules, {bool enableFts = true}) {
+  Library(
+    this.db,
+    this.modules, {
+    bool enableFts = true,
+    this.documents = const [],
+  }) {
     migrate(db);
     fts = enableFts && ensureFts(db);
     transaction(db, () {
@@ -42,12 +48,19 @@ class Library extends ChangeNotifier {
   }
   final CommonDatabase db;
   final List<ResearchModule> modules;
+  final List<LibraryDocument> documents;
+  LibraryDocument? document(String entryId) =>
+      documents.where((d) => d.entryId == entryId).firstOrNull;
   late final bool fts;
   static Future<Library> load(CommonDatabase db) async {
     final raw = jsonDecode(
       await rootBundle.loadString('assets/content/modules.json'),
     ) as List;
-    final library = Library(db, raw.map((m) => ResearchModule(m)).toList());
+    final library = Library(
+      db,
+      raw.map((m) => ResearchModule(m)).toList(),
+      documents: await LibraryDocument.load(),
+    );
     final seed = await rootBundle.loadString('assets/content/starter.json');
     final version = db.select(
       "SELECT version FROM content_versions WHERE id='magen.starter'",

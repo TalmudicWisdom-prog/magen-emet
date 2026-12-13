@@ -2,7 +2,9 @@
 
 **Jewish Scriptural Defense & Historical Research**
 
-Magen Emet is a free, offline-first Flutter research library for Android and iOS. This Phase 1 workspace includes a runnable browser edition of the same application. The first-run catalog has 15 modules, four demonstration studies, 13 early Christian writer profiles, 11 external witness profiles, and six scripture edition registrations.
+[Open Magen Emet on GitHub Pages](https://talmudicwisdom-prog.github.io/magen-emet/)
+
+Magen Emet is a free, offline-first research library and debate app built with Flutter for Android, iOS, and the web. The Phase 1 catalog has 15 modules, four demonstration studies, 13 early Christian writer profiles, 11 external witness profiles, and six scripture edition registrations.
 
 Start with **Home → Messianic Prophecies → Christian claims of messianic fulfillment → Reading Isaiah 7:14 in context**. Open a linked passage or word, bookmark the study, and add a note. Search for `Isa 7:14`, `אמת`, or `παρθενος`. The Debate tab presents short and academic responses from the local catalog.
 
@@ -28,6 +30,10 @@ python3 -m http.server 3000 --directory build/web
 ```
 
 Open `http://localhost:3000` on the machine serving the build. The worker caches the compiled application, fonts, rendering engine, and SQLite WebAssembly locally.
+
+## GitHub Pages
+
+The source lives on `main`. GitHub Pages serves the root of the separate `gh-pages` branch. To prepare an update, run `./tool/build_web.sh --base-href /magen-emet/` from the source checkout. Publish the contents of `build/web/` at the root of `gh-pages`, keeping the empty `.nojekyll` file. Pushing to `main` alone does not rebuild the site.
 
 ## Project layout
 
